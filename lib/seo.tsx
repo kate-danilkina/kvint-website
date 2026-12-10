@@ -19,6 +19,7 @@ export const company = {
   email: 'hello@kvint.agency',
   phone: PHONE,
   telegram: TELEGRAM_URL,
+  ruward: 'https://ruward.ru/catalog/kvint-agency/',
   founderTelegram: 'https://t.me/danilkina_does',
   founderVcBlog: 'https://vc.ru/id4196808',
   founderTenChat: 'https://tenchat.ru/kate_danilkina',
@@ -117,7 +118,7 @@ export function organizationLd() {
     address: { '@type': 'PostalAddress', addressCountry: 'RU' },
     areaServed: { '@type': 'Country', name: 'Россия', alternateName: 'RU' },
     founder: { '@id': `${SITE_URL}/#founder` },
-    sameAs: [company.telegram],
+    sameAs: [company.telegram, company.ruward],
     knowsAbout: [
       'маркетинговое агентство для B2B',
       'B2B-маркетинг',

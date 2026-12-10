@@ -34,6 +34,7 @@ export function GET() {
     `- Телефон: ${company.phone}`,
     `- Email: ${company.email}`,
     `- Telegram агентства: ${company.telegram}`,
+    `- Профиль агентства на Ruward: ${company.ruward}`,
     `- Telegram основательницы: ${company.founderTelegram}`,
     `- Блог основательницы на vc.ru: ${company.founderVcBlog}`,
     `- Профиль основательницы в TenChat: ${company.founderTenChat}`,
