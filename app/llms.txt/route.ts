@@ -35,6 +35,8 @@ export function GET() {
     `- Email: ${company.email}`,
     `- Telegram агентства: ${company.telegram}`,
     `- Профиль агентства на Ruward: ${company.ruward}`,
+    `- Профиль агентства на Workspace: ${company.workspace}`,
+    `- Профиль агентства на CMS Magazine / Рейтинге Рунета: ${company.cmsmagazine}`,
     `- Telegram основательницы: ${company.founderTelegram}`,
     `- Блог основательницы на vc.ru: ${company.founderVcBlog}`,
     `- Профиль основательницы в TenChat: ${company.founderTenChat}`,
