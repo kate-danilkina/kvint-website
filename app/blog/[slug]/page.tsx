@@ -9,7 +9,7 @@ import CtaBlock from '@/components/landing/CtaBlock'
 import AnimatedSection from '@/components/shared/AnimatedSection'
 import { blogPosts, getPostBySlug, readMinutes } from '@/lib/data/blog'
 import { formatDate } from '@/lib/utils'
-import { breadcrumbLd, company, faqLd, JsonLd, SITE_URL } from '@/lib/seo'
+import { breadcrumbLd, company, faqLd, founder, JsonLd, metaDescription, SITE_URL } from '@/lib/seo'
 import { readAlsoPosts, serviceForPost } from '@/lib/related'
 import { landingPath } from '@/lib/data/landings'
 
@@ -24,17 +24,20 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(params.slug)
   if (!post) return {}
+  const description = metaDescription(post.excerpt)
   return {
     title: post.title,
-    description: post.excerpt,
+    description,
     ...(post.noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title: post.title,
-      description: post.excerpt,
+      description,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: [post.author],
+      ...(post.image ? { images: [{ url: post.image, width: 1200, height: 630, alt: post.title }] } : {}),
     },
   }
 }
@@ -45,19 +48,36 @@ export default function BlogPostPage({ params }: Props) {
 
   const readAlso = readAlsoPosts(post)
   const service = serviceForPost(post)
+  const imageUrl = post.image ? `${SITE_URL}${post.image}` : `${SITE_URL}/blog/${post.slug}/opengraph-image`
 
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    description: post.excerpt,
+    description: metaDescription(post.excerpt),
+    image: [imageUrl],
     url: `${SITE_URL}/blog/${post.slug}`,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     inLanguage: 'ru-RU',
-    author: { '@type': 'Person', name: post.author, '@id': `${SITE_URL}/#founder` },
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    author:
+      post.author === founder.name
+        ? { '@id': `${SITE_URL}/#founder` }
+        : { '@type': 'Person', name: post.author },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: company.name,
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/brand/kvint-avatar-1000.png`,
+        width: 1000,
+        height: 1000,
+      },
+    },
+    ...(post.tags.length ? { about: post.tags.map((name) => ({ '@type': 'Thing', name })) } : {}),
   }
 
   const breadcrumbs = breadcrumbLd([
