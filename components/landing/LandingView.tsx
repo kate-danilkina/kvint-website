@@ -99,7 +99,7 @@ export default function LandingView({ page }: { page: Landing }) {
     <PageShell>
       <JsonLd
         data={[
-          serviceLd({ name: page.h1, description: page.metaDescription, path, price: page.price }),
+          serviceLd({ name: page.h1, description: page.metaDescription, path, price: page.price, priceLabel: page.priceLabel }),
           ...(page.faq.length ? [faqLd(page.faq)] : []),
         ]}
       />
