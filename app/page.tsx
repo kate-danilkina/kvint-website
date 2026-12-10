@@ -14,9 +14,9 @@ import MainCTA from '@/components/sections/MainCTA'
 import ContactSection from '@/components/sections/ContactSection'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Маркетинговое агентство Квинт: маркетинг для B2B' },
+  title: { absolute: 'B2B маркетинговое агентство Квинт: продвижение бизнеса' },
   description:
-    'Маркетинг для B2B со сложным продуктом. Считаем, сколько приносит реклама. Если не видим окупаемости, проект не берём. С августа 2024 сделали 54 проекта',
+    'Услуги маркетингового агентства для продвижения B2B со сложным продуктом. Считаем окупаемость до старта. Если её не видим, проект не берём. 54 проекта с 2024',
 }
 
 export default function Home() {
