@@ -3,9 +3,9 @@ import HubView from '@/components/landing/HubView'
 import { industries } from '@/lib/data/landings'
 
 export const metadata: Metadata = {
-  title: 'Отрасли B2B: производство, IT, аутсорсинг и ИБ',
+  title: 'Отрасли B2B: промышленный маркетинг, IT, HR, ИБ',
   description:
-    'Маркетинг для производства, мебели, IT и SaaS, HR, бухгалтерии, интеграторов и кибербезопасности. Реальные кейсы с цифрами и честные условия',
+    'Промышленный маркетинг для заводов и мебели, маркетинг для IT и SaaS, HR, реклама бухгалтерских услуг, интеграторов и ИБ. Реальные кейсы и цифры',
 }
 
 export default function IndustriesHub() {
