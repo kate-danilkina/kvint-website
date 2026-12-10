@@ -7,6 +7,7 @@ import Badge from '@/components/ui/Badge'
 import AnimatedSection, { AnimatedGrid, AnimatedItem } from '@/components/shared/AnimatedSection'
 import { blogPosts, readMinutes } from '@/lib/data/blog'
 import { formatDate } from '@/lib/utils'
+import { breadcrumbLd, JsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: { absolute: 'Блог Квинт: маркетинг для B2B со сложным продуктом' },
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     'Блог Квинт о маркетинге для B2B со сложным продуктом: как считать окупаемость рекламы, выбирать каналы и разбирать кейсы агентства',
   alternates: { canonical: '/blog' },
   openGraph: {
-    title: 'Блог — Квинт',
+    title: 'Блог | Квинт',
     description: 'Статьи о рекламе, SEO и аналитике для B2B',
   },
 }
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Главная', path: '/' }, { name: 'Блог', path: '/blog' }])} />
       <Header />
       <main id="main-content" className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

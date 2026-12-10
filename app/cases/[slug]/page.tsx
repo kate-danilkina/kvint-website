@@ -44,6 +44,7 @@ function articleLd(c: Case) {
     datePublished: c.date,
     dateModified: c.date,
     inLanguage: 'ru-RU',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
     url: `${SITE_URL}/cases/${c.slug}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/cases/${c.slug}` },
     author: { '@id': `${SITE_URL}/#founder` },

@@ -96,7 +96,7 @@ export default function ContactForm({ idPrefix = '' }: Props = {}) {
           </Link>
         </p>
         <p className="text-muted text-sm mt-3">
-          Ответим в течение 15 минут в рабочее время (пн–сб, 9:00–20:00). Срочно — напишите в{' '}
+          Ответим в течение 15 минут в рабочее время (пн–сб, 9:00–20:00). Если срочно, напишите в{' '}
           <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Telegram</a>{' '}
           или позвоните:{' '}
           <a href={PHONE_HREF} className="text-accent hover:underline font-mono whitespace-nowrap">{PHONE}</a>
@@ -110,7 +110,7 @@ export default function ContactForm({ idPrefix = '' }: Props = {}) {
       {/* Honeypot: hidden from people and screen readers, bots tend to fill it */}
       <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="sr-only" {...register('website')} />
       <p className="text-sm font-medium text-text">
-        Бесплатно: видеоразбор вашей рекламы за 48 часов — пришлите ссылку на сайт или кабинет
+        Бесплатно: видеоразбор вашей рекламы за 48 часов. Пришлите ссылку на сайт или кабинет
       </p>
       {/* Progress bar */}
       <div className="flex gap-1.5 mb-1" aria-hidden>

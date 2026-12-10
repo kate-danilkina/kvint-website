@@ -114,7 +114,7 @@ export function weakestLink(i: CalcInput, r: CalcResult): Hint | null {
     return { title: 'Реклама', text: cpcHint }
   }
 
-  return { title: 'Явных провалов нет', text: `Следующий рычаг — цена клика. ${cpcHint}` }
+  return { title: 'Явных провалов нет', text: `Следующий рычаг: цена клика. ${cpcHint}` }
 }
 
 /** Число с пробелами-разделителями тысяч (неразрывный пробел), дробная часть через запятую */

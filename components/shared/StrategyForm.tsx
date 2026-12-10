@@ -81,7 +81,7 @@ export default function StrategyForm({ idPrefix = '', prefill = '' }: Props = {}
           </Link>
         </p>
         <p className="text-muted text-sm mt-3">
-          Ответим в течение 15 минут в рабочее время (пн–сб, 9:00–20:00). Срочно — напишите в{' '}
+          Ответим в течение 15 минут в рабочее время (пн–сб, 9:00–20:00). Если срочно, напишите в{' '}
           <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Telegram</a>{' '}
           или позвоните:{' '}
           <a href={PHONE_HREF} className="text-accent hover:underline font-mono whitespace-nowrap">{PHONE}</a>

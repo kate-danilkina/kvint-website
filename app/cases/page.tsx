@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import AnimatedSection, { AnimatedGrid, AnimatedItem } from '@/components/shared/AnimatedSection'
 import { cases } from '@/lib/data/cases'
+import { breadcrumbLd, JsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Кейсы B2B‑маркетинга в цифрах: IT, производство, HR',
@@ -20,13 +21,14 @@ export const metadata: Metadata = {
 export default function CasesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: 'Главная', path: '/' }, { name: 'Кейсы', path: '/cases' }])} />
       <Header />
       <main id="main-content" className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection className="mb-10">
             <h1 className="section-title mb-4">Кейсы</h1>
             <p className="text-text/75 max-w-xl">
-              Что было, что мешало, что сделали и что получили. Неудобные цифры не прячем. Источник и период — в каждом кейсе
+              Что было, что мешало, что сделали и что получили. Неудобные цифры не прячем. Источник и период указаны в каждом кейсе
             </p>
           </AnimatedSection>
 

@@ -57,10 +57,11 @@ export default function BlogPostPage({ params }: Props) {
     description: metaDescription(post.excerpt),
     image: [imageUrl],
     url: `${SITE_URL}/blog/${post.slug}`,
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${post.slug}` },
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     inLanguage: 'ru-RU',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
     author:
       post.author === founder.name
         ? { '@id': `${SITE_URL}/#founder` }

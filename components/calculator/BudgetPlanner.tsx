@@ -15,7 +15,7 @@ const FIELDS: { key: keyof PlannerInput; label: string; kind: FieldKind }[] = [
 const formulas = [
   'Заявки в месяц = продажи / конверсия заявки в продажу',
   'Бюджет в месяц = заявки × цена заявки',
-  `Тест: первый месяц — ${TEST_MONTH_SHARE}% бюджета, остальные месяцы — полный бюджет`,
+  `Тест: первый месяц ${TEST_MONTH_SHARE}% бюджета, остальные месяцы полный бюджет`,
 ]
 
 export default function BudgetPlanner() {
@@ -56,7 +56,7 @@ export default function BudgetPlanner() {
           ))}
         </fieldset>
         <p className="text-sm text-muted leading-relaxed">
-          Значения на старте — пример, замените их на свои. Цену заявки берите из рекламного кабинета или прошлых
+          Значения на старте даны для примера, замените их на свои. Цену заявки берите из рекламного кабинета или прошлых
           месяцев
         </p>
       </div>
@@ -81,7 +81,7 @@ export default function BudgetPlanner() {
             <div className="mt-6 rounded-xl bg-white/5 p-4">
               <p className="eyebrow !text-white/50 mb-2">План теста на 3 месяца</p>
               <p className="text-white/75 leading-relaxed">
-                Тест: месяц 1 — {money(result.testMonth)} на проверку цены заявки. Месяцы 2 и 3 — {money(result.budget)} в
+                Тест: в первый месяц {money(result.testMonth)} на проверку цены заявки. Во второй и третий месяцы по {money(result.budget)} в
                 месяц, если цена заявки держится
               </p>
               <p className="mt-2 text-sm text-white/50 leading-relaxed">

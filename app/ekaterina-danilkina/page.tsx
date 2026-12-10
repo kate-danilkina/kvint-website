@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const facts = [
   'В 2021–2022 годах руководила командой из 26 человек в Oxytropin. Прибыль компании за это время выросла в 3,2 раза',
   '25 августа 2024 года основала агентство DANILKINA Agency. С апреля 2026 года оно называется «Квинт»',
-  'Запускала маркетинг мебельного производства «Анталекс». Каждый метод сначала проверяет на агентстве и на производстве, потом предлагает клиентам',
+  'Запускала маркетинг производственного проекта «Анталекс». Рабочие подходы сначала проверяет на самом агентстве, потом предлагает клиентам',
 ]
 
 // Scans from the founder's Google Drive folder «Дипломы и сертификаты»; sizes are the real image sizes
@@ -42,7 +42,7 @@ export default function FounderPage() {
       <JsonLd
         data={profilePageLd({
           path: founder.slug,
-          name: `${founder.name}, ${founder.role.toLowerCase()}`,
+          name: `${founder.name}, ${founder.role.charAt(0).toLowerCase()}${founder.role.slice(1)}`,
           description: DESCRIPTION,
         })}
       />
