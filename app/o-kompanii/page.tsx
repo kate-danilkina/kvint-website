@@ -6,9 +6,9 @@ import CtaBlock from '@/components/landing/CtaBlock'
 import { company, founder } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'О компании — маркетинговое агентство Квинт',
+  title: 'О компании — маркетинговое агентство',
   description:
-    'Квинт — маркетинговое агентство для B2B со сложным продуктом. Считаем окупаемость до старта. С августа 2024 DANILKINA Agency, с апреля 2026 «Квинт». 54 проекта',
+    'Квинт — маркетинговое агентство для B2B со сложным продуктом. Считаем окупаемость до старта. Ранее DANILKINA Agency, с апреля 2026 «Квинт». 54 проекта',
 }
 
 export default function AboutPage() {

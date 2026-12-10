@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "postbuild": "next-sitemap",
+    "indexnow": "node scripts/indexnow.mjs",
     "typograph": "node scripts/typograph.mjs",
     "typograph:check": "node scripts/typograph.mjs --check"
   },

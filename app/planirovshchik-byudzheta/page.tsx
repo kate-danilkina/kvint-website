@@ -5,9 +5,11 @@ import Breadcrumbs from '@/components/landing/Breadcrumbs'
 import { FreeVideoButton } from '@/components/landing/CtaBlock'
 import BudgetPlanner from '@/components/calculator/BudgetPlanner'
 import OtherCalculators from '@/components/calculator/OtherCalculators'
-import { JsonLd, faqLd } from '@/lib/seo'
+import { JsonLd, faqLd, webApplicationLd } from '@/lib/seo'
 
 const PATH = '/planirovshchik-byudzheta'
+const DESCRIPTION =
+  'Бесплатный планировщик: укажите продажи в месяц, конверсию заявки и цену заявки. Посчитаем нужное число заявок, бюджет и план теста на три месяца'
 
 const faq = [
   { q: 'Откуда взять конверсию заявки в продажу', a: 'Посчитайте по CRM: оплаченные проекты делим на все заявки за тот же период. Если CRM нет, возьмите цифры из прошлых месяцев или начните с теста и пересчитайте через месяц' },
@@ -18,15 +20,28 @@ const faq = [
 
 export const metadata: Metadata = {
   title: 'Планировщик рекламного бюджета для B2B',
-  description:
-    'Бесплатный планировщик: укажите продажи в месяц, конверсию заявки и цену заявки. Посчитаем нужное число заявок, бюджет и план теста на три месяца',
+  description: DESCRIPTION,
   alternates: { canonical: PATH },
 }
 
 export default function BudgetPlannerPage() {
   return (
     <PageShell>
-      <JsonLd data={faqLd(faq)} />
+      <JsonLd
+        data={[
+          webApplicationLd({
+            name: 'Планировщик рекламного бюджета для B2B',
+            description: DESCRIPTION,
+            path: PATH,
+            featureList: [
+              'Расчёт нужного числа заявок по плану продаж',
+              'Расчёт ежемесячного рекламного бюджета',
+              'План тестового запуска на три месяца',
+            ],
+          }),
+          faqLd(faq),
+        ]}
+      />
       <Breadcrumbs items={[{ name: 'Планировщик бюджета', path: PATH }]} />
 
       <header className="mb-fluid-l">

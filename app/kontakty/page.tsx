@@ -6,8 +6,8 @@ import { company } from '@/lib/seo'
 import { PHONE_HREF } from '@/lib/utils'
 
 export const metadata: Metadata = {
-  title: 'Контакты агентства Квинт',
-  description: `Телефон ${company.phone}, почта ${company.email}, Telegram @kvint_agency. Работаем онлайн по всей России. ${company.legalName}, ИНН ${company.inn}.`,
+  title: 'Контакты и реквизиты',
+  description: `Телефон ${company.phone}, ${company.email}, Telegram @kvint_agency. Работаем онлайн по всей России. ${company.legalName}, ИНН ${company.inn}`,
 }
 
 export default function ContactsPage() {

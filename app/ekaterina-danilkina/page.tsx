@@ -3,12 +3,14 @@ import Image from 'next/image'
 import PageShell from '@/components/landing/PageShell'
 import Breadcrumbs from '@/components/landing/Breadcrumbs'
 import CtaBlock from '@/components/landing/CtaBlock'
-import { company, founder } from '@/lib/seo'
+import { company, founder, JsonLd, profilePageLd } from '@/lib/seo'
+
+const DESCRIPTION =
+  'Екатерина Данилкина, основательница агентства «Квинт». 9 лет в маркетинге. Руководила командой из 26 человек в Oxytropin, спикер ФТМИ ИТМО, выпускница СПбГУ'
 
 export const metadata: Metadata = {
-  title: 'Екатерина Данилкина — основательница агентства Квинт',
-  description:
-    'Екатерина Данилкина, основательница агентства «Квинт». 9 лет в маркетинге. Руководила командой из 26 человек в Oxytropin, спикер ФТМИ ИТМО, выпускница СПбГУ',
+  title: 'Екатерина Данилкина — основательница агентства',
+  description: DESCRIPTION,
 }
 
 const facts = [
@@ -37,6 +39,13 @@ const public_ = [
 export default function FounderPage() {
   return (
     <PageShell>
+      <JsonLd
+        data={profilePageLd({
+          path: founder.slug,
+          name: `${founder.name} — ${founder.role}`,
+          description: DESCRIPTION,
+        })}
+      />
       <Breadcrumbs items={[{ name: 'О компании', path: '/o-kompanii' }, { name: founder.name, path: founder.slug }]} />
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] gap-fluid-l mb-fluid-l items-start">
         <div className="relative aspect-square w-full max-w-[380px] rounded-xl overflow-hidden border border-black/10">

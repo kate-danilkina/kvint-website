@@ -1,7 +1,7 @@
 import { landingPath, services, industries } from '@/lib/data/landings'
 import { cases } from '@/lib/data/cases'
 import { blogPosts } from '@/lib/data/blog'
-import { company, SITE_URL } from '@/lib/seo'
+import { company, founder, SITE_URL } from '@/lib/seo'
 
 // Built once at build time, so new services, cases and posts appear without editing this file
 export const dynamic = 'force-static'
@@ -11,21 +11,9 @@ const link = (title: string, path: string, note?: string) =>
   `- [${title}](${url(path)})${note ? `: ${note}` : ''}`
 
 const SUMMARY =
-  'Квинт — маркетинговое агентство для B2B со сложным продуктом. ' +
-  'Считаем окупаемость до старта. Стратегию ведёт основательница Екатерина Данилкина. ' +
-  `Работаем онлайн по всей России. Юридическое лицо: ${company.legalName}`
-
-// Static pages have no data file, so their titles are the ones in each page's metadata
-const STATIC_PAGES: { title: string; path: string }[] = [
-  { title: 'Цены на маркетинговые услуги', path: '/ceny' },
-  { title: 'Разбор маркетинга с основательницей', path: '/razbor' },
-  { title: 'Калькулятор цены заявки и окупаемости рекламы', path: '/kalkulyator-zayavki' },
-  { title: 'Калькулятор окупаемости рекламы для B2B', path: '/kalkulyator-okupaemosti' },
-  { title: 'Планировщик рекламного бюджета для B2B', path: '/planirovshchik-byudzheta' },
-  { title: 'О компании', path: '/o-kompanii' },
-  { title: 'Екатерина Данилкина — основательница агентства Квинт', path: '/ekaterina-danilkina' },
-  { title: 'Контакты агентства Квинт', path: '/kontakty' },
-]
+  'Квинт (kvint.agency) — российское маркетинговое агентство для B2B со сложным продуктом. ' +
+  'Считаем окупаемость до старта. Стратегию каждого проекта ведёт основательница Екатерина Данилкина. ' +
+  `Работаем онлайн по всей России. Юридическое лицо: ${company.legalName} (ИНН ${company.inn}, ОГРНИП ${company.ogrnip}).`
 
 export function GET() {
   const indexablePosts = blogPosts.filter((p) => !p.noindex)
@@ -35,23 +23,53 @@ export function GET() {
     '',
     `> ${SUMMARY}`,
     '',
+    '## Идентификация бренда (разведение с одноимёнными компаниями)',
+    `- Официальный сайт: ${SITE_URL} (ранее агентство называлось DANILKINA Agency; переименование в «Квинт»: ${company.renamedAt}).`,
+    '- Специализация: B2B‑маркетинг (стратегия, маркетинговый аудит, Яндекс Директ, Яндекс Карты и 2ГИС, SEO и видимость в нейросетях, сквозная аналитика).',
+    '- Не путать с одноимёнными компаниями: агентство «Квинт» (kvint.agency) НЕ связано с разработчиком голосовых роботов KVINT, зарубежным агентством Quint (quint.agency) и компаниями «КВИНТ» из других отраслей.',
+    '',
+    '## Факты и контакты',
+    `- Основательница: ${founder.name} (${url(founder.slug)})`,
+    `- Работаем с 25 августа 2024 года, выполнено проектов: ${company.projects}`,
+    `- Телефон: ${company.phone}`,
+    `- Email: ${company.email}`,
+    `- Telegram агентства: ${company.telegram}`,
+    `- Telegram основательницы: ${company.founderTelegram}`,
+    `- Блог основательницы на vc.ru: ${company.founderVcBlog}`,
+    '',
+    '## Цены и диагностика',
+    link('Цены на маркетинг для B2B', '/ceny', 'открытый прайс по всем услугам'),
+    link('Разбор с основательницей', '/razbor', '10 000 ₽, 60 минут: план и честный вердикт'),
+    link('Бесплатный видеоразбор рекламы за 48 часов', '/videorazbor', 'видео 10–15 минут с экрана без обязательств'),
+    '- Ориентиры цен из раздела /ceny: разбор 10 000 ₽; аудит от 5 000 ₽; стратегия от 40 000 ₽; Яндекс Директ от 45 000 ₽ в месяц (рекламный бюджет отдельно от 60 000 ₽ в месяц); Яндекс Карты и 2ГИС 20 000 ₽ в месяц; SEO и видимость в нейросетях от 60 000 ₽ в месяц; сопровождение «Система Роста» — по итогам разбора.',
+    '',
     '## Услуги',
-    ...services.map((l) => link(l.h1, landingPath(l), l.summary)),
+    link('Все услуги агентства Квинт', '/uslugi'),
+    ...services.map((l) =>
+      link(l.h1, landingPath(l), l.priceLabel ? `${l.priceLabel}. ${l.summary}` : l.summary),
+    ),
     '',
     '## Отрасли',
+    link('Все отрасли B2B', '/otrasli'),
     ...industries.map((l) => link(l.h1, landingPath(l), l.summary)),
     '',
-    '## Кейсы',
-    ...cases.map((c) => link(c.title, `/cases/${c.slug}`)),
+    '## Бесплатные калькуляторы и инструменты',
+    link('Калькулятор цены заявки и окупаемости рекламы', '/kalkulyator-zayavki', 'расчёт цены заявки, клиента и ROMI по воронке'),
+    link('Калькулятор окупаемости рекламы для B2B', '/kalkulyator-okupaemosti', 'расчёт окупаемости, ROMI и предельной цены заявки'),
+    link('Планировщик рекламного бюджета для B2B', '/planirovshchik-byudzheta', 'расчёт заявок, бюджета и плана теста на 3 месяца'),
     '',
-    '## Цены, разбор и калькулятор',
-    ...STATIC_PAGES.slice(0, 5).map((p) => link(p.title, p.path)),
+    '## Кейсы',
+    link('Все кейсы агентства Квинт', '/cases'),
+    ...cases.map((c) => link(c.title, `/cases/${c.slug}`, `${c.niche}: ${c.mainMetric} — ${c.metricLabel}`)),
     '',
     '## Компания',
-    ...STATIC_PAGES.slice(5).map((p) => link(p.title, p.path)),
+    link('Главная страница', '/'),
+    link('О компании', '/o-kompanii', 'история, принципы, реквизиты'),
+    link('Екатерина Данилкина — основательница агентства Квинт', '/ekaterina-danilkina', 'биография, опыт, выступления, сертификаты'),
+    link('Контакты и реквизиты', '/kontakty', 'телефон, почта, Telegram, ИП'),
     '',
     '## Блог',
-    link('Блог Квинт', '/blog'),
+    link('Блог агентства Квинт', '/blog'),
     ...indexablePosts.map((p) => link(p.title, `/blog/${p.slug}`, p.excerpt)),
     '',
   ]

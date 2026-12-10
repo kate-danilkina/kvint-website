@@ -5,9 +5,11 @@ import Breadcrumbs from '@/components/landing/Breadcrumbs'
 import { FreeVideoButton } from '@/components/landing/CtaBlock'
 import PaybackCalculator from '@/components/calculator/PaybackCalculator'
 import OtherCalculators from '@/components/calculator/OtherCalculators'
-import { JsonLd, faqLd } from '@/lib/seo'
+import { JsonLd, faqLd, webApplicationLd } from '@/lib/seo'
 
 const PATH = '/kalkulyator-okupaemosti'
+const DESCRIPTION =
+  'Бесплатный калькулятор: введите цену заявки, конверсию, чек, маржу и бюджет. Посчитаем заявки, цену клиента, ROMI и предельную цену заявки'
 
 const faq = [
   { q: 'Откуда взять цифры', a: 'Цену заявки и бюджет берите из рекламного кабинета. Конверсию в продажу, чек и маржу берите из CRM или учёта продаж. Если CRM нет, начните с оценки и уточните цифры через месяц' },
@@ -18,15 +20,28 @@ const faq = [
 
 export const metadata: Metadata = {
   title: 'Калькулятор окупаемости рекламы для B2B',
-  description:
-    'Бесплатный калькулятор: введите цену заявки, конверсию, чек, маржу и бюджет. Посчитаем заявки, цену клиента, ROMI и предельную цену заявки',
+  description: DESCRIPTION,
   alternates: { canonical: PATH },
 }
 
 export default function PaybackPage() {
   return (
     <PageShell>
-      <JsonLd data={faqLd(faq)} />
+      <JsonLd
+        data={[
+          webApplicationLd({
+            name: 'Калькулятор окупаемости рекламы для B2B',
+            description: DESCRIPTION,
+            path: PATH,
+            featureList: [
+              'Расчёт числа заявок и продаж из бюджета',
+              'Расчёт цены клиента и валовой прибыли',
+              'Расчёт ROMI и предельной цены заявки',
+            ],
+          }),
+          faqLd(faq),
+        ]}
+      />
       <Breadcrumbs items={[{ name: 'Калькулятор окупаемости', path: PATH }]} />
 
       <header className="mb-fluid-l">

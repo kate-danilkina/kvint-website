@@ -9,19 +9,21 @@ import CookieConsent from '@/components/shared/CookieConsent'
 import { JsonLd, organizationLd, founderLd } from '@/lib/seo'
 import './globals.css'
 
-const onest = Onest({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
+// Only Unbounded 700 (LCP hero/section H1) stays preloaded; Onest and JetBrains Mono load with swap without competing for first-paint bandwidth
 const unbounded = Unbounded({
   subsets: ['latin', 'cyrillic'],
-  // Only 700 is used: .section-title and font-display + font-bold/font-semibold (600 falls back to 700)
   weight: ['700'],
   variable: '--font-display',
   display: 'swap',
+  preload: true,
+})
+
+const onest = Onest({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+  preload: false,
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -29,16 +31,17 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '700'],
   variable: '--font-mono',
   display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kvint.agency'),
   title: {
-    default: 'Квинт — маркетинговое агентство для B2B со сложным продуктом',
+    default: 'Квинт — маркетинговое агентство для B2B',
     template: '%s | Квинт',
   },
   description:
-    'Маркетинговое агентство для B2B. Считаем окупаемость до старта и показываем, сколько приносит каждый рубль рекламы. Стратегию ведёт основательница Екатерина Данилкина',
+    'Маркетинговое агентство для B2B. Считаем окупаемость до старта и показываем отдачу каждого рубля рекламы. Стратегию ведёт основательница Екатерина Данилкина',
   // Each page gets a self-canonical resolved against metadataBase
   alternates: { canonical: './' },
   verification: {
@@ -54,14 +57,23 @@ export const metadata: Metadata = {
     locale: 'ru_RU',
     url: 'https://kvint.agency',
     siteName: 'Квинт — Маркетинговое агентство',
-    title: 'Квинт — маркетинговое агентство',
+    title: 'Квинт — маркетинговое агентство для B2B',
     description:
       'Реклама, сайт, SEO и аналитика для B2B с расчётом окупаемости до старта',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Квинт — маркетинговое агентство для B2B',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Квинт — Маркетинговое агентство',
     description: 'Маркетинг для B2B, который считают в деньгах',
+    images: ['/opengraph-image'],
   },
   robots: { index: true, follow: true },
   icons: {

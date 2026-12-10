@@ -1,12 +1,16 @@
 import { PHONE, TELEGRAM_URL } from '@/lib/utils'
 
 export const SITE_URL = 'https://kvint.agency'
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image`
+
+const LOGO_URL = `${SITE_URL}/brand/kvint-avatar-1000.png`
+const LOGO_SIZE = 1000
 
 // One source of truth for facts about the company: schema.org, pages and footer read from here,
 // so search engines and AI answers never see conflicting versions
 export const company = {
   name: 'Квинт',
-  alternateNames: ['Kvint', 'Агентство Квинт', 'DANILKINA Agency'],
+  alternateNames: ['Kvint', 'Агентство Квинт', 'Квинт Маркетинг', 'kvint.agency', 'DANILKINA Agency'],
   legalName: 'ИП Данилкина Екатерина Денисовна',
   inn: '631607801908',
   ogrnip: '326632700136276',
@@ -16,6 +20,7 @@ export const company = {
   phone: PHONE,
   telegram: TELEGRAM_URL,
   founderTelegram: 'https://t.me/danilkina_does',
+  founderVcBlog: 'https://vc.ru/id4196808',
   projects: 54,
 }
 
@@ -25,7 +30,58 @@ export const founder = {
   role: 'Основательница агентства «Квинт»',
 }
 
+export interface PriceOfferInput {
+  price?: number
+  priceFrom?: boolean
+  monthly?: boolean
+  priceLabel?: string
+}
+
+export function priceOffer(opts: PriceOfferInput) {
+  if (typeof opts.price !== 'number' || !Number.isFinite(opts.price) || opts.price <= 0) {
+    return undefined
+  }
+  const label = opts.priceLabel?.trim().toLowerCase() ?? ''
+  const isFrom = opts.priceFrom ?? /^от[\s\u00A0]/i.test(label)
+  const isMonthly = opts.monthly ?? /в[\s\u00A0]+месяц|\/мес/i.test(label)
+
+  if (isMonthly) {
+    return {
+      '@type': 'Offer',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        priceCurrency: 'RUB',
+        ...(isFrom ? { minPrice: opts.price } : { price: opts.price }),
+        referenceQuantity: {
+          '@type': 'QuantitativeValue',
+          value: 1,
+          unitCode: 'MON',
+          unitText: 'месяц',
+        },
+      },
+    }
+  }
+
+  if (isFrom) {
+    return {
+      '@type': 'Offer',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: opts.price,
+        priceCurrency: 'RUB',
+      },
+    }
+  }
+
+  return {
+    '@type': 'Offer',
+    price: opts.price,
+    priceCurrency: 'RUB',
+  }
+}
+
 export function organizationLd() {
+  const telephone = company.phone.replace(/\s/g, '')
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -34,16 +90,44 @@ export function organizationLd() {
     alternateName: company.alternateNames,
     legalName: company.legalName,
     taxID: company.inn,
+    description:
+      'Маркетинговое агентство «Квинт» (kvint.agency) для B2B со сложным продуктом: стратегия, аудит, Яндекс Директ, Яндекс Карты и 2ГИС, SEO и видимость в нейросетях. Работаем онлайн по всей России.',
+    disambiguatingDescription:
+      'Российское маркетинговое агентство «Квинт» (kvint.agency, ранее DANILKINA Agency, ИП Данилкина Екатерина Денисовна) для B2B-компаний. Не связано с разработчиком голосовых роботов KVINT и зарубежным агентством Quint (quint.agency).',
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/kvint-avatar-1000.png`,
+    logo: {
+      '@type': 'ImageObject',
+      url: LOGO_URL,
+      width: LOGO_SIZE,
+      height: LOGO_SIZE,
+    },
+    image: DEFAULT_OG_IMAGE,
     email: company.email,
-    telephone: company.phone.replace(/\s/g, ''),
+    telephone,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone,
+      email: company.email,
+      contactType: 'sales',
+      areaServed: 'RU',
+      availableLanguage: ['Russian'],
+    },
     foundingDate: company.foundingDate,
     address: { '@type': 'PostalAddress', addressCountry: 'RU' },
     areaServed: { '@type': 'Country', name: 'Россия', alternateName: 'RU' },
     founder: { '@id': `${SITE_URL}/#founder` },
     sameAs: [company.telegram],
-    knowsAbout: ['маркетинговая стратегия', 'маркетинговый аудит', 'Яндекс Директ', 'продвижение на Яндекс Картах', 'B2B-маркетинг'],
+    knowsAbout: [
+      'B2B-маркетинг',
+      'маркетинговая стратегия',
+      'маркетинговый аудит',
+      'Яндекс Директ',
+      'контекстная реклама',
+      'продвижение на Яндекс Картах и 2ГИС',
+      'SEO-продвижение',
+      'GEO и видимость в нейросетях',
+      'сквозная аналитика и окупаемость рекламы',
+    ],
   }
 }
 
@@ -58,7 +142,25 @@ export function founderLd() {
     image: `${SITE_URL}/team/founder.jpg`,
     worksFor: { '@id': `${SITE_URL}/#organization` },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Санкт-Петербургский государственный университет' },
-    sameAs: [company.founderTelegram],
+    knowsAbout: ['B2B-маркетинг', 'маркетинговая стратегия', 'сквозная аналитика', 'окупаемость рекламы'],
+    sameAs: [company.founderTelegram, company.founderVcBlog],
+  }
+}
+
+export function profilePageLd(p: {
+  path: string
+  name: string
+  description: string
+  mainEntityId?: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: p.name,
+    description: p.description,
+    url: `${SITE_URL}${p.path}`,
+    inLanguage: 'ru-RU',
+    mainEntity: { '@id': p.mainEntityId ?? `${SITE_URL}/#founder` },
   }
 }
 
@@ -75,7 +177,21 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
   }
 }
 
-export function serviceLd(s: { name: string; description: string; path: string; price?: number }) {
+export function serviceLd(s: {
+  name: string
+  description: string
+  path: string
+  price?: number
+  priceFrom?: boolean
+  monthly?: boolean
+  priceLabel?: string
+}) {
+  const offers = priceOffer({
+    price: s.price,
+    priceFrom: s.priceFrom,
+    monthly: s.monthly,
+    priceLabel: s.priceLabel,
+  })
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -84,9 +200,137 @@ export function serviceLd(s: { name: string; description: string; path: string; 
     url: `${SITE_URL}${s.path}`,
     provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: { '@type': 'Country', name: 'Россия' },
-    ...(s.price
-      ? { offers: { '@type': 'Offer', price: s.price, priceCurrency: 'RUB' } }
+    ...(offers ? { offers } : {}),
+  }
+}
+
+export interface OfferCatalogItem {
+  name: string
+  path: string
+  description?: string
+  price?: number
+  priceFrom?: boolean
+  monthly?: boolean
+  priceLabel?: string
+}
+
+export function offerCatalogLd(catalog: {
+  name: string
+  description?: string
+  path?: string
+  items: OfferCatalogItem[]
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: catalog.name,
+    ...(catalog.description ? { description: catalog.description } : {}),
+    ...(catalog.path ? { url: `${SITE_URL}${catalog.path}` } : {}),
+    provider: { '@id': `${SITE_URL}/#organization` },
+    itemListElement: catalog.items.map((item, idx) => {
+      const offers = priceOffer({
+        price: item.price,
+        priceFrom: item.priceFrom,
+        monthly: item.monthly,
+        priceLabel: item.priceLabel,
+      })
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Service',
+          name: item.name,
+          ...(item.description ? { description: item.description } : {}),
+          url: `${SITE_URL}${item.path}`,
+          provider: { '@id': `${SITE_URL}/#organization` },
+          ...(offers ? { offers } : {}),
+        },
+      }
+    }),
+  }
+}
+
+function normalizeImageUrls(image?: string | string[]): string[] {
+  if (!image) return [DEFAULT_OG_IMAGE]
+  const list = Array.isArray(image) ? image : [image]
+  const normalized = list
+    .map((src) => src.trim())
+    .filter(Boolean)
+    .map((src) => (src.startsWith('http://') || src.startsWith('https://') ? src : `${SITE_URL}${src.startsWith('/') ? src : `/${src}`}`))
+  return normalized.length ? normalized : [DEFAULT_OG_IMAGE]
+}
+
+export function articleLd(a: {
+  headline: string
+  description: string
+  path: string
+  datePublished: string
+  dateModified?: string
+  image?: string | string[]
+  authorName?: string
+  about?: string[]
+  inLanguage?: string
+}) {
+  const url = `${SITE_URL}${a.path}`
+  const isFounderAuthor = !a.authorName || a.authorName === founder.name
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.headline,
+    description: a.description,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: normalizeImageUrls(a.image),
+    datePublished: a.datePublished,
+    dateModified: a.dateModified ?? a.datePublished,
+    inLanguage: a.inLanguage ?? 'ru-RU',
+    author: isFounderAuthor
+      ? { '@id': `${SITE_URL}/#founder` }
+      : { '@type': 'Person', name: a.authorName },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: company.name,
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: LOGO_URL,
+        width: LOGO_SIZE,
+        height: LOGO_SIZE,
+      },
+    },
+    ...(a.about?.length
+      ? { about: a.about.map((name) => ({ '@type': 'Thing', name })) }
       : {}),
+  }
+}
+
+export function webApplicationLd(app: {
+  name: string
+  description: string
+  path: string
+  applicationCategory?: string
+  featureList?: string[]
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: app.name,
+    description: app.description,
+    url: `${SITE_URL}${app.path}`,
+    applicationCategory: app.applicationCategory ?? 'BusinessApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    inLanguage: 'ru-RU',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: 0,
+      priceCurrency: 'RUB',
+    },
+    provider: { '@id': `${SITE_URL}/#organization` },
+    author: { '@id': `${SITE_URL}/#organization` },
+    ...(app.featureList?.length ? { featureList: app.featureList } : {}),
   }
 }
 

@@ -4,9 +4,11 @@ import Breadcrumbs from '@/components/landing/Breadcrumbs'
 import CtaBlock from '@/components/landing/CtaBlock'
 import RequestCalculator from '@/components/calculator/RequestCalculator'
 import OtherCalculators from '@/components/calculator/OtherCalculators'
-import { JsonLd, faqLd } from '@/lib/seo'
+import { JsonLd, faqLd, webApplicationLd } from '@/lib/seo'
 
 const PATH = '/kalkulyator-zayavki'
+const DESCRIPTION =
+  'Бесплатный калькулятор: введите бюджет, цену клика, конверсии, чек и маржу. Посчитаем цену заявки, цену клиента и ROMI рекламы, покажем, что улучшить первым'
 
 const terms = [
   { term: 'Рекламный бюджет', def: 'Сумма, которую вы тратите на рекламу за месяц' },
@@ -37,15 +39,28 @@ const faq = [
 
 export const metadata: Metadata = {
   title: 'Калькулятор цены заявки и окупаемости рекламы',
-  description:
-    'Бесплатный калькулятор: введите бюджет, цену клика, конверсии, чек и маржу. Посчитаем цену заявки, цену клиента и ROMI рекламы, покажем, что улучшить первым',
+  description: DESCRIPTION,
   alternates: { canonical: PATH },
 }
 
 export default function CalculatorPage() {
   return (
     <PageShell>
-      <JsonLd data={faqLd(faq)} />
+      <JsonLd
+        data={[
+          webApplicationLd({
+            name: 'Калькулятор цены заявки и окупаемости рекламы',
+            description: DESCRIPTION,
+            path: PATH,
+            featureList: [
+              'Расчёт кликов, заявок и сделок по воронке',
+              'Расчёт цены заявки, цены клиента и ROMI',
+              'Поиск слабого звена воронки рекламы и продаж',
+            ],
+          }),
+          faqLd(faq),
+        ]}
+      />
       <Breadcrumbs items={[{ name: 'Калькулятор заявки', path: PATH }]} />
 
       <header className="mb-fluid-l">
