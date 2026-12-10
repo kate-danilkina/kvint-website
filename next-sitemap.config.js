@@ -99,6 +99,7 @@ module.exports = {
   sitemapSize: 7000,
   exclude: [
     '/llms.txt',
+    '/llms-full.txt',
     '/privacy',
     '/soglasie',
     '/cookies',

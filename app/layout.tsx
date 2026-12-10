@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from 'next'
+import dynamic from 'next/dynamic'
 import { Onest, JetBrains_Mono, Unbounded } from 'next/font/google'
-import MessengerWidget from '@/components/shared/MessengerWidget'
 import ClickGoals from '@/components/shared/ClickGoals'
 import FitHeadings from '@/components/shared/FitHeadings'
-import StickyCTA from '@/components/shared/StickyCTA'
-import LeadPanel from '@/components/shared/LeadPanel'
-import CookieConsent from '@/components/shared/CookieConsent'
-import { JsonLd, organizationLd, founderLd } from '@/lib/seo'
+import { JsonLd, organizationLd, founderLd, websiteLd } from '@/lib/seo'
 import './globals.css'
+
+// Non-critical client overlays (framer-motion, modal forms, cookie banner): deferred off the initial SSR bundle
+const MessengerWidget = dynamic(() => import('@/components/shared/MessengerWidget'), { ssr: false })
+const StickyCTA = dynamic(() => import('@/components/shared/StickyCTA'), { ssr: false })
+const LeadPanel = dynamic(() => import('@/components/shared/LeadPanel'), { ssr: false })
+const CookieConsent = dynamic(() => import('@/components/shared/CookieConsent'), { ssr: false })
 
 // Only Unbounded 700 (LCP hero/section H1) stays preloaded; Onest and JetBrains Mono load with swap without competing for first-paint bandwidth
 const unbounded = Unbounded({
@@ -100,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // Yandex Metrika is not in the HTML: CookieConsent loads it only after the visitor accepts analytics
     <html lang="ru" className={`${onest.variable} ${jetbrainsMono.variable} ${unbounded.variable}`}>
       <body className="bg-bg text-text antialiased">
-        <JsonLd data={[organizationLd(), founderLd()]} />
+        <JsonLd data={[organizationLd(), founderLd(), websiteLd()]} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold focus:shadow-lg focus:outline-none"

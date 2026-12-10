@@ -154,6 +154,19 @@ export function founderLd() {
   }
 }
 
+export function websiteLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: company.name,
+    alternateName: company.alternateNames,
+    inLanguage: 'ru-RU',
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  }
+}
+
 export function profilePageLd(p: {
   path: string
   name: string
@@ -167,6 +180,7 @@ export function profilePageLd(p: {
     description: p.description,
     url: `${SITE_URL}${p.path}`,
     inLanguage: 'ru-RU',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
     mainEntity: { '@id': p.mainEntityId ?? `${SITE_URL}/#founder` },
   }
 }
@@ -290,6 +304,7 @@ export function articleLd(a: {
     datePublished: a.datePublished,
     dateModified: a.dateModified ?? a.datePublished,
     inLanguage: a.inLanguage ?? 'ru-RU',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
     author: isFounderAuthor
       ? { '@id': `${SITE_URL}/#founder` }
       : { '@type': 'Person', name: a.authorName },
@@ -328,6 +343,7 @@ export function webApplicationLd(app: {
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript',
     inLanguage: 'ru-RU',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
     isAccessibleForFree: true,
     offers: {
       '@type': 'Offer',
