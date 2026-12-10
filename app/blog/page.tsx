@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Блог Квинт: маркетинг для B2B со сложным продуктом' },
   description:
     'Блог Квинт о маркетинге для B2B со сложным продуктом: как считать окупаемость рекламы, выбирать каналы и разбирать кейсы агентства',
+  alternates: { canonical: '/blog' },
   openGraph: {
     title: 'Блог — Квинт',
     description: 'Статьи о рекламе, SEO и аналитике для B2B',
@@ -30,7 +31,10 @@ export default function BlogPage() {
           </AnimatedSection>
 
           <AnimatedGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[...blogPosts].sort((a, b) => b.date.localeCompare(a.date)).map((post) => (
+            {[...blogPosts]
+              .filter((p) => !p.noindex)
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .map((post) => (
               <AnimatedItem key={post.slug}>
                 <Link href={`/blog/${post.slug}`} className="group block h-full">
                   <div className="glass-card glass-card-hover p-6 h-full flex flex-col gap-4">
