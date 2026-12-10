@@ -226,7 +226,6 @@ export function offerCatalogLd(catalog: {
     name: catalog.name,
     ...(catalog.description ? { description: catalog.description } : {}),
     ...(catalog.path ? { url: `${SITE_URL}${catalog.path}` } : {}),
-    provider: { '@id': `${SITE_URL}/#organization` },
     itemListElement: catalog.items.map((item, idx) => {
       const offers = priceOffer({
         price: item.price,
