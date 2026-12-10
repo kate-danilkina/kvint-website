@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check, Minus, Plus } from 'lucide-react'
 import PageShell from '@/components/landing/PageShell'
 import Breadcrumbs from '@/components/landing/Breadcrumbs'
 import { DiagnosticButton } from '@/components/landing/CtaBlock'
+import { blogPosts } from '@/lib/data/blog'
 import { cases } from '@/lib/data/cases'
 import { type Landing, landingPath, landingByPath } from '@/lib/data/landings'
 import { JsonLd, serviceLd, faqLd } from '@/lib/seo'
@@ -26,6 +27,9 @@ function linkTitle(path: string) {
   const caseSlug = path.startsWith('/cases/') ? path.slice('/cases/'.length) : null
   const caseItem = caseSlug ? cases.find((c) => c.slug === caseSlug) : undefined
   if (caseItem) return `Кейс: ${caseItem.title}`
+  const blogSlug = path.startsWith('/blog/') ? path.slice('/blog/'.length) : null
+  const postItem = blogSlug ? blogPosts.find((p) => p.slug === blogSlug) : undefined
+  if (postItem) return postItem.title
   return landingByPath(path)?.navTitle ?? STATIC_TITLES[path] ?? path
 }
 
@@ -110,6 +114,7 @@ export default function LandingView({ page }: { page: Landing }) {
         <p className="eyebrow mb-4">
           {page.kind === 'service' ? 'Услуга' : 'Отрасль'}
           {page.priceLabel && <> · {page.priceLabel.startsWith('после') ? `стоимость ${page.priceLabel}` : page.priceLabel}</>}
+          {' · '}Актуально на <time dateTime="2026-12">декабрь 2026</time>
         </p>
         <h1 className="section-title mb-6 max-w-4xl">{page.h1}</h1>
         <p className="text-text/85 text-lg sm:text-xl leading-relaxed max-w-3xl mb-6">{page.lead}</p>

@@ -190,7 +190,9 @@ export default function PricesPage() {
       <Breadcrumbs items={[{ name: 'Цены', path: '/ceny' }]} />
 
       <header className="mb-fluid-l">
-        <p className="eyebrow mb-4">Прайс агентства</p>
+        <p className="eyebrow mb-4">
+          Прайс агентства · Актуально на <time dateTime="2026-12">декабрь 2026</time>
+        </p>
         <h1 className="section-title mb-6">Цены маркетингового агентства для B2B</h1>
         <p className="text-text/85 text-lg leading-relaxed max-w-3xl">
           Работу начинаем с часового разбора рекламы и воронки с основательницей за 10 000 ₽.

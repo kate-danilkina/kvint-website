@@ -48,6 +48,9 @@ export default function RazborPage() {
         ]}
       />
       <Breadcrumbs items={[{ name: 'Разбор', path: '/razbor' }]} />
+      <p className="eyebrow mb-4">
+        Диагностический созвон · Актуально на <time dateTime="2026-12">декабрь 2026</time>
+      </p>
       <h1 className="section-title mb-6">Разбор рекламы и воронки с основательницей</h1>
       <p className="text-text/85 text-lg sm:text-xl leading-relaxed max-w-3xl mb-8">
         За 60 минут по видеосвязи Екатерина Данилкина разберёт ваши рекламные кампании, сайт и путь клиента
