@@ -37,11 +37,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://kvint.agency'),
   title: {
-    default: 'Квинт — маркетинговое агентство для B2B',
+    default: 'Квинт: маркетинговое агентство для B2B',
     template: '%s | Квинт',
   },
   description:
-    'Маркетинговое агентство для B2B. Считаем окупаемость до старта и показываем отдачу каждого рубля рекламы. Стратегию ведёт основательница Екатерина Данилкина',
+    'Маркетинговое агентство для B2B. Считаем окупаемость до старта и показываем, сколько приносит реклама. Стратегию ведёт основательница Екатерина Данилкина',
   // Each page gets a self-canonical resolved against metadataBase
   alternates: { canonical: './' },
   verification: {
@@ -56,8 +56,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ru_RU',
     url: 'https://kvint.agency',
-    siteName: 'Квинт — Маркетинговое агентство',
-    title: 'Квинт — маркетинговое агентство для B2B',
+    siteName: 'Квинт, маркетинговое агентство',
+    title: 'Квинт: маркетинговое агентство для B2B',
     description:
       'Реклама, сайт, SEO и аналитика для B2B с расчётом окупаемости до старта',
     images: [
@@ -65,13 +65,13 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Квинт — маркетинговое агентство для B2B',
+        alt: 'Квинт: маркетинговое агентство для B2B',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Квинт — Маркетинговое агентство',
+    title: 'Квинт: маркетинговое агентство',
     description: 'Маркетинг для B2B, который считают в деньгах',
     images: ['/opengraph-image'],
   },

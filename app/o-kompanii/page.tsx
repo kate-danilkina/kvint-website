@@ -6,9 +6,9 @@ import CtaBlock from '@/components/landing/CtaBlock'
 import { company, founder } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'О компании — маркетинговое агентство',
+  title: 'О компании: маркетинговое агентство',
   description:
-    'Квинт — маркетинговое агентство для B2B со сложным продуктом. Считаем окупаемость до старта. Ранее DANILKINA Agency, с апреля 2026 «Квинт». 54 проекта',
+    'Маркетинговое агентство «Квинт» для B2B со сложным продуктом. Считаем окупаемость до старта. Работали как DANILKINA Agency, с апреля 2026 «Квинт». 54 проекта',
 }
 
 export default function AboutPage() {
@@ -17,10 +17,10 @@ export default function AboutPage() {
       <Breadcrumbs items={[{ name: 'О компании', path: '/o-kompanii' }]} />
       <h1 className="section-title mb-6">О компании</h1>
       <p className="text-text/85 text-lg leading-relaxed mb-fluid-l">
-        Квинт — маркетинговое агентство для B2B со сложным продуктом.
-        Маркетинг для нас — разбор всего бизнеса: продукта, сервиса, команды, продаж и денег. Если где-то дыра,
-        реклама её не закроет. Агентство основала Екатерина Данилкина 25 августа 2024 года. С августа 2024 года мы выполнили{' '}
-        {company.projects} проекта
+        «Квинт» работает с B2B‑компаниями со сложным продуктом. Маркетинг здесь связан со всем бизнесом:
+        продуктом, сервисом, командой, продажами и деньгами. Если в одном из звеньев дыра, реклама её не закроет.
+        Агентство основала Екатерина Данилкина 25 августа 2024 года. С того момента мы сделали{' '}
+        {company.projects} проекта
       </p>
 
       <dl className="grid grid-cols-2 border-y border-black/10 mb-fluid-l font-mono">
@@ -41,7 +41,7 @@ export default function AboutPage() {
         <h2 className="font-bold text-text text-2xl tracking-tight mb-4">История</h2>
         <p className="text-muted leading-relaxed mb-3">
           25 августа 2024 года Екатерина Данилкина открыла агентство DANILKINA Agency. Строила его без денег и связей:
-          сама, на своих ошибках. В {company.renamedAt} года агентство сменило название на «Квинт»
+          сама, на своих ошибках. В апреле 2026 года агентство сменило название на «Квинт»
         </p>
         <p className="text-muted leading-relaxed">
           Юридически агентство работает как <span className="whitespace-nowrap">{company.legalName}</span> (ИНН {company.inn}, ОГРНИП {company.ogrnip})
