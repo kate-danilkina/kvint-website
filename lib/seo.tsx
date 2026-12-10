@@ -21,6 +21,7 @@ export const company = {
   telegram: TELEGRAM_URL,
   founderTelegram: 'https://t.me/danilkina_does',
   founderVcBlog: 'https://vc.ru/id4196808',
+  founderTenChat: 'https://tenchat.ru/kate_danilkina',
   projects: 54,
 }
 
@@ -93,7 +94,7 @@ export function organizationLd() {
     description:
       'Маркетинговое агентство «Квинт» (kvint.agency) для B2B со сложным продуктом: стратегия, аудит, Яндекс Директ, Яндекс Карты и 2ГИС, SEO и видимость в нейросетях. Работаем онлайн по всей России.',
     disambiguatingDescription:
-      'Российское маркетинговое агентство «Квинт» (kvint.agency, ранее DANILKINA Agency, ИП Данилкина Екатерина Денисовна) для B2B-компаний. Не связано с разработчиком голосовых роботов KVINT и зарубежным агентством Quint (quint.agency).',
+      'Российское маркетинговое агентство «Квинт» (kvint.agency, ранее DANILKINA Agency, ИП Данилкина Екатерина Денисовна) для B2B-компаний. Не связано с разработчиком голосовых роботов KVINT (kvint.io) и зарубежным агентством Quint (quint.agency).',
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
@@ -143,7 +144,7 @@ export function founderLd() {
     worksFor: { '@id': `${SITE_URL}/#organization` },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Санкт-Петербургский государственный университет' },
     knowsAbout: ['B2B-маркетинг', 'маркетинговая стратегия', 'сквозная аналитика', 'окупаемость рекламы'],
-    sameAs: [company.founderTelegram, company.founderVcBlog],
+    sameAs: [company.founderTelegram, company.founderVcBlog, company.founderTenChat],
   }
 }
 
