@@ -11,7 +11,7 @@ export default function ForWho() {
 
         <p className="eyebrow mb-3">Например</p>
 
-        <ul className="grid grid-cols-1 md:grid-cols-2 border-t border-black/10">
+        <ul className="grid grid-cols-1 md:grid-cols-2 border-t border-black/10 mb-6">
           {audiences.map((a, i) => (
             <li
               key={a.id}
@@ -24,6 +24,26 @@ export default function ForWho() {
             </li>
           ))}
         </ul>
+
+        <nav aria-label="Другие отрасли" className="flex flex-wrap items-center gap-2">
+          {[
+            { href: '/otrasli/mebelnoe-proizvodstvo', label: 'Мебельное производство' },
+            { href: '/otrasli/hr-autsorsing', label: 'HR‑аутсорсинг' },
+            { href: '/otrasli/it-integratory', label: 'IT‑интеграторы' },
+            { href: '/otrasli/buhgalterskij-autsorsing', label: 'Бухгалтерия и юристы' },
+            { href: '/otrasli/promyshlennaya-avtomatizaciya', label: 'Промышленная автоматизация' },
+            { href: '/otrasli/kiberbezopasnost', label: 'Кибербезопасность' },
+            { href: '/otrasli', label: 'Все отрасли' },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-full bg-bg-2 px-4 py-2 text-sm text-text/85 hover:text-text transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   )

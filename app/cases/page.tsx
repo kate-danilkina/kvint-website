@@ -7,13 +7,13 @@ import AnimatedSection, { AnimatedGrid, AnimatedItem } from '@/components/shared
 import { cases } from '@/lib/data/cases'
 
 export const metadata: Metadata = {
-  title: 'Кейсы: производство, IT и B2B в цифрах',
+  title: 'Кейсы B2B‑маркетинга в цифрах: IT, производство, HR',
   description:
     'Кейсы агентства Квинт: что было, что мешало, что сделали и что получили. Неудобные цифры не прячем. Данные из Яндекс Метрики и Директа с периодами',
   alternates: { canonical: '/cases' },
   openGraph: {
-    title: 'Кейсы — Квинт',
-    description: 'Что было, что сделали и что получили. Цифры до и после по каждому проекту',
+    title: 'Кейсы B2B‑маркетинга в цифрах | Квинт',
+    description: 'Что было, что сделали и что получили. Цифры до и после с периодами и источниками по каждому проекту',
   },
 }
 
@@ -77,6 +77,32 @@ export default function CasesPage() {
               </AnimatedItem>
             ))}
           </AnimatedGrid>
+
+          <nav aria-label="Связанные разделы" className="mt-12 pt-8 border-t border-black/10">
+            <h2 className="eyebrow mb-3">Услуги, отрасли и цены</h2>
+            <ul className="flex flex-wrap gap-2">
+              {[
+                { href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия' },
+                { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
+                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты и 2ГИС' },
+                { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети' },
+                { href: '/otrasli/proizvodstvo', label: 'Производство' },
+                { href: '/otrasli/mebelnoe-proizvodstvo', label: 'Мебельное производство' },
+                { href: '/ceny', label: 'Цены' },
+                { href: '/blog', label: 'Блог' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-bg-2 px-4 py-2 text-sm text-text/90 hover:text-text transition-colors"
+                  >
+                    {item.label}
+                    <ArrowRight size={14} className="text-muted" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </main>
       <Footer />

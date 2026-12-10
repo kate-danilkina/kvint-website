@@ -86,7 +86,7 @@ export default function Hero() {
               </a>
             </div>
             <p className="text-xs text-muted mt-3 font-mono">
-              Разбор: 60 минут с основательницей, 10 000 ₽ · Или{' '}
+              Разбор: 60 минут с основательницей, 10 000 ₽ (вернём полную сумму, если не найдём потерь) · Или{' '}
               <button
                 type="button"
                 onClick={() => openContact('project')}

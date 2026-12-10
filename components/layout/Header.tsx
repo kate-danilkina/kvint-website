@@ -14,6 +14,7 @@ const navLinks = [
   { href: '/otrasli', label: 'Отрасли' },
   { href: '/cases', label: 'Кейсы' },
   { href: '/ceny', label: 'Цены' },
+  { href: '/blog', label: 'Блог' },
   { href: '/o-kompanii', label: 'О нас' },
 ]
 
