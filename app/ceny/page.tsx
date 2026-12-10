@@ -1,45 +1,322 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ArrowRight, Plus } from 'lucide-react'
 import PageShell from '@/components/landing/PageShell'
 import Breadcrumbs from '@/components/landing/Breadcrumbs'
 import CtaBlock from '@/components/landing/CtaBlock'
+import { JsonLd, faqLd, SITE_URL, company } from '@/lib/seo'
 
-const rows = [
-  { name: 'Разбор с основательницей', href: '/razbor', price: '10 000 ₽', note: '60 минут, план и честный вердикт. Оплата 50/50. Не найдём ни одного места, где вы теряете деньги, — разбор бесплатный' },
-  { name: 'Маркетинговое сопровождение «Система Роста»', href: '/uslugi/soprovozhdenie', price: 'считаем после разбора', note: 'Разбор, реклама, сайт, Карты и аналитика в одной команде. Договор от 3 месяцев' },
-  { name: 'Маркетинговый аудит', href: '/uslugi/marketingovyj-audit', price: 'от 5 000 ₽', note: 'Срок 4–7 рабочих дней. Бесплатно, если берёте несколько услуг сразу' },
-  { name: 'Маркетинговая стратегия', href: '/uslugi/marketingovaya-strategiya', price: 'от 40 000 ₽', note: 'Цена зависит от числа групп клиентов и каналов' },
-  { name: 'Яндекс Директ', href: '/uslugi/yandex-direct', price: 'от 45 000 ₽ в месяц', note: 'Настройка и ведение. Рекламный бюджет отдельно, от 60 000 ₽ в месяц' },
-  { name: 'Яндекс Карты и 2ГИС', href: '/uslugi/prodvizhenie-na-kartah', price: '20 000 ₽ в месяц', note: 'Карточки компании в Яндекс Картах и 2ГИС' },
-  { name: 'SEO и видимость в нейросетях', href: '/uslugi/seo-i-geo', price: 'от 60 000 ₽ в месяц', note: 'Продвижение в поисковиках и в ответах нейросетей' },
+interface PriceRow {
+  name: string
+  href: string
+  price: string
+  scope: string
+  timing: string
+  schemaPrice?: number
+  priceFrom?: boolean
+  monthly?: boolean
+}
+
+const rows: PriceRow[] = [
+  {
+    name: 'Разбор рекламы и воронки с основательницей',
+    href: '/razbor',
+    price: '10 000 ₽',
+    scope: 'Проверка рекламы, сайта и воронки, расчёт цены заявки, план и вердикт. Если по итогам созвона не найдём ни одной конкретной потери бюджета или заявок, вернём полную сумму',
+    timing: 'Созвон 60 минут',
+    schemaPrice: 10000,
+  },
+  {
+    name: 'Маркетинговый аудит',
+    href: '/uslugi/marketingovyj-audit',
+    price: 'от 5 000 ₽',
+    scope: 'Письменная проверка рекламных кабинетов, сайта, целей в Метрике, обработки заявок и конкурентов. Бесплатно при подключении комплекса услуг',
+    timing: '4–7 рабочих дней',
+    schemaPrice: 5000,
+    priceFrom: true,
+  },
+  {
+    name: 'Маркетинговая стратегия',
+    href: '/uslugi/marketingovaya-strategiya',
+    price: 'от 40 000 ₽',
+    scope: 'Исследование клиентов, спроса и конкурентов, сегменты и предложение, выбор каналов, бюджет на тест и метрики оценки. Ведёт основательница',
+    timing: 'Точный срок после разбора',
+    schemaPrice: 40000,
+    priceFrom: true,
+  },
+  {
+    name: 'Сопровождение «Система Роста»',
+    href: '/uslugi/soprovozhdenie',
+    price: 'считаем после разбора',
+    scope: 'Реклама, Яндекс Карты и 2ГИС, сайт, SEO и сквозная аналитика одной командой. Еженедельный отчёт и панель с цифрами',
+    timing: 'Договор от 3 месяцев',
+  },
+  {
+    name: 'Яндекс Директ для B2B',
+    href: '/uslugi/yandex-direct',
+    price: 'от 45 000 ₽/мес',
+    scope: 'Сбор узких запросов, настройка и ведение поиска и РСЯ, цели в Метрике, еженедельный отчёт. Рекламный бюджет оплачивается отдельно, от 60 000 ₽/мес',
+    timing: 'Помесячно',
+    schemaPrice: 45000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    name: 'Контекстная реклама (поиск и РСЯ)',
+    href: '/uslugi/kontekstnaya-reklama',
+    price: 'от 45 000 ₽/мес',
+    scope: 'Раздельный запуск и учёт поиска и РСЯ, отсечение нецелевых показов и спама в CRM, еженедельный контроль цены заявки',
+    timing: 'Помесячно',
+    schemaPrice: 45000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    name: 'Яндекс Карты и 2ГИС',
+    href: '/uslugi/prodvizhenie-na-kartah',
+    price: '20 000 ₽/мес',
+    scope: 'Оформление карточек компании, связка с сайтом, сбор отзывов от реальных клиентов, подсчёт звонков и маршрутов в Метрике, скрипты звонков',
+    timing: 'Помесячно',
+    schemaPrice: 20000,
+    monthly: true,
+  },
+  {
+    name: 'SEO и видимость в нейросетях',
+    href: '/uslugi/seo-i-geo',
+    price: 'от 60 000 ₽/мес',
+    scope: 'Аудит сайта, структура страниц под услуги и отрасли, тексты, техническая база, внешние площадки и ежемесячный замер позиций и ответов нейросетей',
+    timing: 'Помесячно',
+    schemaPrice: 60000,
+    priceFrom: true,
+    monthly: true,
+  },
 ]
 
+const budgetFactors = [
+  {
+    title: 'Работа команды агентства',
+    text: 'Фиксированная оплата по договору за выбранные услуги из прайса выше. Мы не берём скрытый процент от вашего рекламного бюджета',
+  },
+  {
+    title: 'Рекламный бюджет на площадках',
+    text: 'От 60 000 ₽ в месяц. Вы пополняете кабинеты Яндекса, VK или Telegram напрямую со своего счёта, все доступы и статистика принадлежат вам',
+  },
+  {
+    title: 'Сайт, цели и учёт заявок',
+    text: 'Настройка целей в Яндекс Метрике, связка с CRM или таблицей лидов. Без этого видно только клики, а не цену реального обращения',
+  },
+  {
+    title: 'Цена заявки и порог окупаемости',
+    text: 'Зависит от среднего чека, маржинальности и конверсии отдела продаж. Предельную цену заявки считаем до запуска рекламы',
+  },
+]
+
+const faq = [
+  {
+    q: 'Почему у части услуг указана цена «от», а сопровождение считаете после разбора?',
+    a: 'Объём работы зависит от числа направлений, регионов, рекламных кабинетов и состояния сайта. Один регион и две услуги требуют меньше часов, чем пять сегментов по всей России. Точную сумму называем после разбора, до подписания договора',
+  },
+  {
+    q: 'Входит ли рекламный бюджет в стоимость ведения Яндекс Директа?',
+    a: 'Нет. От 45 000 ₽ в месяц стоит настройка и ведение кампаний командой. Рекламный бюджет оплачивается отдельно напрямую в кабинет Яндекса, минимальный порог для теста в B2B составляет 60 000 ₽ в месяц',
+  },
+  {
+    q: 'Как работает оплата разбора за 10 000 ₽ и гарантия возврата?',
+    a: 'Стоимость разбора 10 000 ₽. Если по итогам созвона не найдём ни одной конкретной потери бюджета или заявок, вернём полную сумму',
+  },
+  {
+    q: 'Можно ли заказать только аудит или стратегию и внедрять своей командой?',
+    a: 'Да. После аудита или стратегии все таблицы, выводы и пошаговый план остаются у вас. Их может внедрить ваш штатный маркетолог или другой подрядчик',
+  },
+  {
+    q: 'Кому принадлежат рекламные кабинеты, аналитика и контакты клиентов?',
+    a: 'Только вам. Кабинеты, счётчики Метрики, базы и полученные заявки оформляются на вашу компанию и остаются у вас при любом сценарии работы',
+  },
+]
+
+function offerCatalogLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: `Цены на услуги агентства «${company.name}»`,
+    description: 'Коммерческий прайс маркетингового агентства для B2B: разбор, аудит, стратегия, контекстная реклама, Карты, SEO и сопровождение',
+    url: `${SITE_URL}/ceny`,
+    itemListElement: rows.map((r, index) => {
+      const priceSpec = r.schemaPrice
+        ? {
+            '@type': r.monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+            ...(r.priceFrom ? { minPrice: r.schemaPrice } : { price: r.schemaPrice }),
+            priceCurrency: 'RUB',
+            ...(r.monthly
+              ? { referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON', unitText: 'месяц' } }
+              : {}),
+          }
+        : undefined
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Service',
+          name: r.name,
+          description: r.scope,
+          url: `${SITE_URL}${r.href}`,
+          provider: { '@id': `${SITE_URL}/#organization` },
+          ...(priceSpec
+            ? {
+                offers: {
+                  '@type': 'Offer',
+                  url: `${SITE_URL}${r.href}`,
+                  priceCurrency: 'RUB',
+                  priceSpecification: priceSpec,
+                },
+              }
+            : {}),
+        },
+      }
+    }),
+  }
+}
+
 export const metadata: Metadata = {
-  title: 'Стоимость маркетинга для B2B: цены на услуги',
+  title: 'Цены маркетингового агентства для B2B',
   description:
-    'Цены Квинт: разбор — 10 000 ₽, аудит — от 5 000 ₽, стратегия — от 40 000 ₽, Яндекс Директ — от 45 000 ₽/мес, Яндекс Карты — 20 000 ₽/мес, SEO — от 60 000 ₽/мес',
+    'Прайс агентства Квинт: разбор 10 000 ₽, аудит от 5 000 ₽, стратегия от 40 000 ₽, Директ от 45 000 ₽/мес, Карты 20 000 ₽/мес, SEO от 60 000 ₽/мес',
 }
 
 export default function PricesPage() {
   return (
     <PageShell>
+      <JsonLd data={[offerCatalogLd(), faqLd(faq)]} />
       <Breadcrumbs items={[{ name: 'Цены', path: '/ceny' }]} />
-      <h1 className="section-title mb-6">Цены на маркетинг для B2B</h1>
-      <p className="text-text/85 text-lg leading-relaxed max-w-3xl mb-fluid-l">
-        Начните с разбора с основательницей: 60 минут, 10 000 ₽. Точную стоимость услуг называем после
-        разбора, когда понятен объём работы. Рекламный бюджет оплачиваете отдельно, от 60 000 ₽ в месяц.
-        Цифры по каждому каналу видны в отчёте и на панели с цифрами
-      </p>
-      <div className="border-t border-black/10 mb-fluid-l">
-        {rows.map((r) => (
-          <div key={r.name} className="grid grid-cols-1 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1.2fr)] gap-1 md:gap-8 py-5 border-b border-black/10">
-            <Link href={r.href} className="text-text font-medium link-underline self-start">{r.name}</Link>
-            <span className="font-mono text-text">{r.price}</span>
-            <span className="text-muted text-sm">{r.note}</span>
+
+      <header className="mb-fluid-l">
+        <p className="eyebrow mb-4">Прайс агентства</p>
+        <h1 className="section-title mb-6">Цены маркетингового агентства для B2B</h1>
+        <p className="text-text/85 text-lg leading-relaxed max-w-3xl">
+          Работу начинаем с часового разбора рекламы и воронки с основательницей за 10 000 ₽.
+          Точную смету по услугам называем после разбора, когда понятны объём, число каналов и состояние аналитики.
+          Рекламный бюджет оплачиваете отдельно напрямую в кабинеты площадок, от 60 000 ₽ в месяц.
+          Отчёт присылаем каждую неделю, а цифры по каналам доступны в панели круглосуточно
+        </p>
+      </header>
+
+      {/* Pricing table */}
+      <section className="mb-fluid-xl" aria-labelledby="price-table">
+        <h2 id="price-table" className="section-title !text-step-3 mb-fluid-s">Сводная таблица услуг</h2>
+        <div
+          className="overflow-x-auto rounded-2xl bg-bg-2 p-5 sm:p-6"
+          tabIndex={0}
+          role="region"
+          aria-label="Сводная таблица услуг и цен"
+        >
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-black/10 text-xs font-mono uppercase tracking-wide text-muted">
+                <th scope="col" className="pb-3 pr-6 font-normal w-[24%]">Услуга</th>
+                <th scope="col" className="pb-3 pr-6 font-normal w-[18%]">Стоимость</th>
+                <th scope="col" className="pb-3 pr-6 font-normal w-[42%]">Что входит</th>
+                <th scope="col" className="pb-3 font-normal w-[16%]">Срок и формат</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.name} className="border-b border-black/[0.07] last:border-b-0 align-top">
+                  <td className="py-4 pr-6">
+                    <Link href={r.href} className="text-text font-medium link-underline">
+                      {r.name}
+                    </Link>
+                  </td>
+                  <td className="py-4 pr-6 font-mono text-text whitespace-nowrap">{r.price}</td>
+                  <td className="py-4 pr-6 text-text/75 leading-relaxed">{r.scope}</td>
+                  <td className="py-4 text-muted font-mono text-xs">{r.timing}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Budget structure + link to informational blog post */}
+      <section className="mb-fluid-xl" aria-labelledby="budget-structure">
+        <h2 id="budget-structure" className="section-title !text-step-3 mb-fluid-s">Из чего складывается бюджет</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+          {budgetFactors.map((item) => (
+            <div key={item.title} className="rounded-2xl bg-bg-2 p-5 sm:p-6">
+              <h3 className="font-semibold text-text text-lg leading-snug mb-2">{item.title}</h3>
+              <p className="text-muted leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-2xl border border-black/10 p-6 sm:p-7 flex flex-col gap-4 max-w-3xl">
+          <p className="text-text/85 leading-relaxed">
+            Если нужно разобраться, почему похожие на вид коммерческие предложения разных подрядчиков отличаются
+            в цене в 2–3 раза, почитайте наш подробный разбор в блоге:{' '}
+            <Link href="/blog/stoimost-marketinga-chto-vhodit" className="text-accent font-medium hover:underline">
+              «Стоимость маркетинга для B2B: из чего складывается цена»
+            </Link>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { href: '/kalkulyator-zayavki', label: 'Калькулятор цены заявки' },
+              { href: '/kalkulyator-okupaemosti', label: 'Калькулятор окупаемости рекламы' },
+              { href: '/planirovshchik-byudzheta', label: 'Планировщик бюджета' },
+            ].map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="inline-flex items-center gap-1.5 rounded-full bg-bg-2 px-4 py-2 text-sm text-text/90 hover:text-text transition-colors"
+              >
+                {tool.label}
+                <ArrowRight size={14} className="text-muted" aria-hidden />
+              </Link>
+            ))}
           </div>
-        ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mb-fluid-xl" aria-labelledby="ceny-faq">
+        <h2 id="ceny-faq" className="section-title !text-step-3 mb-fluid-s">Частые вопросы о ценах и бюджете</h2>
+        <div className="rounded-2xl bg-bg-2 px-5 sm:px-7">
+          {faq.map((f, i) => (
+            <details key={f.q} className={`group ${i > 0 ? 'border-t border-black/[0.06]' : ''}`}>
+              <summary className="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-text text-lg font-medium [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <Plus size={18} className="text-muted flex-shrink-0 transition-transform group-open:rotate-45" aria-hidden />
+              </summary>
+              <p className="text-muted leading-relaxed pb-5 max-w-3xl">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div className="mb-fluid-l">
+        <CtaBlock title="Посчитаем бюджет под вашу задачу на разборе" />
       </div>
-      <CtaBlock />
+
+      <nav aria-label="Связанные разделы">
+        <h2 className="eyebrow mb-3">Смотрите также</h2>
+        <ul className="flex flex-wrap gap-2">
+          {[
+            { href: '/uslugi', label: 'Все услуги' },
+            { href: '/otrasli', label: 'Отрасли B2B' },
+            { href: '/cases', label: 'Кейсы с цифрами' },
+            { href: '/blog', label: 'Блог' },
+            { href: '/razbor', label: 'Разбор с основательницей' },
+          ].map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="inline-flex items-center gap-1.5 rounded-full bg-bg-2 px-4 py-2 text-sm text-text/90 hover:text-text transition-colors"
+              >
+                {item.label}
+                <ArrowRight size={14} className="text-muted" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </PageShell>
   )
 }

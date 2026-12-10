@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer className="bg-night text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-fluid-xl">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-10">
           {/* Brand */}
           <div>
             <Link href="/" className="inline-block group" aria-label="Квинт — на главную">
@@ -29,18 +29,42 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Nav */}
+          {/* Services & Industries */}
           <div>
-            <p className="eyebrow mb-4 !text-white/45">Навигация</p>
-            <nav className="flex flex-col gap-3">
+            <p className="eyebrow mb-4 !text-white/45">Услуги и отрасли</p>
+            <nav aria-label="Услуги и отрасли" className="flex flex-col gap-2.5">
               {[
-                { href: '/uslugi', label: 'Услуги' },
-                { href: '/otrasli', label: 'Отрасли' },
+                { href: '/uslugi', label: 'Все услуги' },
+                { href: '/uslugi/marketingovyj-audit', label: 'Маркетинговый аудит' },
+                { href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия' },
+                { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
+                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты и 2ГИС' },
+                { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети' },
+                { href: '/otrasli', label: 'Все отрасли' },
+                { href: '/otrasli/proizvodstvo', label: 'Производство' },
+                { href: '/otrasli/mebelnoe-proizvodstvo', label: 'Мебельное производство' },
+                { href: '/otrasli/it-b2b', label: 'IT и SaaS' },
+                { href: '/otrasli/hr-autsorsing', label: 'HR‑аутсорсинг' },
+              ].map((l) => (
+                <Link key={l.href} href={l.href} className="link-underline self-start text-sm text-white/60 hover:text-white transition-colors">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Nav & Tools */}
+          <div>
+            <p className="eyebrow mb-4 !text-white/45">Разделы и инструменты</p>
+            <nav aria-label="Разделы сайта" className="flex flex-col gap-2.5">
+              {[
                 { href: '/cases', label: 'Кейсы' },
                 { href: '/ceny', label: 'Цены' },
                 { href: '/razbor', label: 'Разбор с основательницей' },
                 { href: '/videorazbor', label: 'Бесплатный видеоразбор' },
                 { href: '/kalkulyator-zayavki', label: 'Калькулятор заявки' },
+                { href: '/kalkulyator-okupaemosti', label: 'Калькулятор окупаемости' },
+                { href: '/planirovshchik-byudzheta', label: 'Планировщик бюджета' },
                 { href: '/o-kompanii', label: 'О компании' },
                 { href: '/ekaterina-danilkina', label: 'Екатерина Данилкина' },
                 { href: '/blog', label: 'Блог' },

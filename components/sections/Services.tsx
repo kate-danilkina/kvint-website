@@ -41,6 +41,18 @@ export default function Services() {
               <span className="text-muted">{s.when}</span>
             </div>
           ))}
+
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-1 md:gap-10 py-4 border-b border-black/[0.07]">
+            <Link href="/uslugi/prodvizhenie-na-kartah" className="text-text font-medium link-underline self-start">
+              Яндекс Карты и 2ГИС
+            </Link>
+            <span className="text-muted">Клиенты ищут вас по городу и звонят напрямую из карточки</span>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-6 text-sm">
+          <Link href="/uslugi" className="link-underline text-text font-medium">Все услуги</Link>
+          <Link href="/ceny" className="link-underline text-text font-medium">Прайс и стоимость</Link>
         </div>
       </div>
     </section>

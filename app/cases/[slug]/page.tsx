@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import ContactSection from '@/components/sections/ContactSection'
 import { cases, getCaseBySlug, type Case, type CaseComparison, type CaseMonthly } from '@/lib/data/cases'
-import { breadcrumbLd, JsonLd, SITE_URL, company, founder, metaDescription } from '@/lib/seo'
+import { breadcrumbLd, JsonLd, SITE_URL, company, metaDescription } from '@/lib/seo'
 
 interface Props {
   params: { slug: string }
@@ -19,13 +19,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCaseBySlug(params.slug)
   if (!c) return {}
-  const description = metaDescription(c.description)
+  const title = c.metaTitle ?? `${c.title} — кейс`
+  const description = metaDescription(c.metaDescription ?? c.description)
   return {
-    title: `${c.title} — кейс`,
+    title,
     description,
     alternates: { canonical: `/cases/${c.slug}` },
     openGraph: {
-      title: c.title,
+      title,
       description,
       type: 'article',
     },
@@ -33,19 +34,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function articleLd(c: Case) {
+  const description = metaDescription(c.metaDescription ?? c.description)
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: c.title,
-    description: c.description,
+    description,
+    image: [c.image ? `${SITE_URL}${c.image}` : `${SITE_URL}/opengraph-image`],
     datePublished: c.date,
     dateModified: c.date,
-    inLanguage: 'ru',
+    inLanguage: 'ru-RU',
     url: `${SITE_URL}/cases/${c.slug}`,
-    mainEntityOfPage: `${SITE_URL}/cases/${c.slug}`,
-    author: { '@type': 'Person', name: founder.name, url: `${SITE_URL}${founder.slug}` },
-    publisher: { '@type': 'Organization', name: company.name, url: SITE_URL, '@id': `${SITE_URL}/#organization` },
-    about: c.channels ?? c.tags,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/cases/${c.slug}` },
+    author: { '@id': `${SITE_URL}/#founder` },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: company.name,
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/brand/kvint-avatar-1000.png`,
+        width: 1000,
+        height: 1000,
+      },
+    },
+    about: (c.channels ?? c.tags).map((name) => ({ '@type': 'Thing', name })),
   }
 }
 
@@ -355,13 +369,49 @@ export default function CasePage({ params }: Props) {
                   </span>
                 ))}
               </div>
-              <p className="text-sm text-muted mb-2">Срок работы: {c.duration}</p>
+              <p className="text-sm text-muted mb-1">Срок работы: {c.duration}</p>
+              {c.dataWindow && <p className="text-sm text-muted mb-2">Окно данных в отчётах: {c.dataWindow}</p>}
               {c.sources && (
                 <ul className="flex flex-col gap-1.5 text-sm text-muted max-w-3xl list-disc pl-4">
                   {c.sources.map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
+              )}
+            </Block>
+
+            <Block title="Другие кейсы">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                {cases
+                  .filter((other) => other.slug !== c.slug)
+                  .slice(0, 4)
+                  .map((other) => (
+                    <Link
+                      key={other.slug}
+                      href={`/cases/${other.slug}`}
+                      className="group rounded-2xl bg-bg-2 p-5 border border-transparent hover:border-black/15 transition-colors flex flex-col justify-between gap-2"
+                    >
+                      <p className="font-mono text-xs text-muted">{other.niche}</p>
+                      <h3 className="font-semibold text-text leading-snug">{other.title}</h3>
+                      <p className="text-sm text-muted">
+                        <span className="font-mono font-bold text-accent">{other.mainMetric}</span> {other.metricLabel}
+                      </p>
+                    </Link>
+                  ))}
+              </div>
+              {c.relatedLinks && c.relatedLinks.length > 0 && (
+                <nav aria-label="Связанные услуги и разделы" className="flex flex-wrap gap-2">
+                  {c.relatedLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-bg-2 px-4 py-2 text-sm text-text/90 hover:text-text transition-colors"
+                    >
+                      {item.label}
+                      <ArrowRight size={14} className="text-muted" aria-hidden />
+                    </Link>
+                  ))}
+                </nav>
               )}
             </Block>
           </div>

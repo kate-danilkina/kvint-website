@@ -11,8 +11,15 @@ import { relatedPostsForLanding } from '@/lib/related'
 
 const STATIC_TITLES: Record<string, string> = {
   '/razbor': 'Разбор с основательницей',
-  '/ceny': 'Цены',
+  '/ceny': 'Цены на услуги',
   '/kontakty': 'Контакты',
+  '/cases': 'Все кейсы',
+  '/blog': 'Блог',
+  '/uslugi': 'Все услуги',
+  '/otrasli': 'Все отрасли',
+  '/kalkulyator-zayavki': 'Калькулятор цены заявки',
+  '/kalkulyator-okupaemosti': 'Калькулятор окупаемости рекламы',
+  '/planirovshchik-byudzheta': 'Планировщик бюджета',
 }
 
 function linkTitle(path: string) {
@@ -105,7 +112,20 @@ export default function LandingView({ page }: { page: Landing }) {
           {page.priceLabel && <> · {page.priceLabel.startsWith('после') ? `стоимость ${page.priceLabel}` : page.priceLabel}</>}
         </p>
         <h1 className="section-title mb-6 max-w-4xl">{page.h1}</h1>
-        <p className="text-text/85 text-lg sm:text-xl leading-relaxed max-w-3xl mb-8">{page.lead}</p>
+        <p className="text-text/85 text-lg sm:text-xl leading-relaxed max-w-3xl mb-6">{page.lead}</p>
+        {page.heroHighlights && (
+          <div className="rounded-2xl bg-bg-2 p-5 sm:p-6 max-w-3xl mb-8">
+            <p className="eyebrow mb-3">{page.heroHighlights.title}</p>
+            <ul className="flex flex-col gap-2.5">
+              {page.heroHighlights.items.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-text/90 leading-relaxed">
+                  <Check size={16} className="text-up mt-1 flex-shrink-0" aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
           <DiagnosticButton />
           <p className="text-sm text-muted max-w-xs">60 минут с основательницей, онлайн</p>
@@ -115,7 +135,7 @@ export default function LandingView({ page }: { page: Landing }) {
 
       {/* 2. Symptoms in the reader's words */}
       <section className="mb-fluid-xl" aria-labelledby="symptoms">
-        <h2 id="symptoms" className={H2}>Узнаёте себя?</h2>
+        <h2 id="symptoms" className={H2}>{page.symptomsH2 ?? 'Узнаёте себя?'}</h2>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
           {page.symptoms.map((s, i) => (
             <li key={s} className="flex gap-4 rounded-2xl bg-bg-2 p-5 sm:p-6">
@@ -126,6 +146,25 @@ export default function LandingView({ page }: { page: Landing }) {
         </ul>
         <p className="text-text/80 leading-relaxed max-w-3xl">{page.symptomsOutro}</p>
       </section>
+
+      {/* 2.5 Industry specificity / buying cycle */}
+      {page.specificity && (
+        <section className="mb-fluid-xl" aria-labelledby="specificity">
+          <h2 id="specificity" className={H2}>{page.specificity.h2}</h2>
+          {page.specificity.intro && (
+            <p className="text-text/80 text-lg leading-relaxed max-w-3xl mb-6">{page.specificity.intro}</p>
+          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {page.specificity.cards.map((card) => (
+              <div key={card.label} className="rounded-2xl border border-black/10 p-5 sm:p-6 flex flex-col gap-2">
+                <p className="font-mono text-xs uppercase tracking-wide text-accent">{card.label}</p>
+                <p className="text-text font-semibold text-lg leading-snug">{card.value}</p>
+                {card.note && <p className="text-muted text-sm leading-relaxed">{card.note}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 3. Plain-words explanation + glossary */}
       <section className="mb-fluid-xl" aria-labelledby="explain">
@@ -154,7 +193,7 @@ export default function LandingView({ page }: { page: Landing }) {
 
       {/* 4. Steps with what the client gets */}
       <section className="mb-fluid-xl" aria-labelledby="steps">
-        <h2 id="steps" className={H2}>Что мы делаем</h2>
+        <h2 id="steps" className={H2}>{page.stepsH2 ?? 'Что мы делаем'}</h2>
         <ol className="flex flex-col gap-3">
           {page.steps.map((s, i) => (
             <li key={s.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-5 sm:gap-8 rounded-2xl bg-bg-2 p-5 sm:p-7">
@@ -173,6 +212,28 @@ export default function LandingView({ page }: { page: Landing }) {
           ))}
         </ol>
       </section>
+
+      {/* 4.5 Concrete deliverables / artifacts */}
+      {page.deliverables && (
+        <section className="mb-fluid-xl" aria-labelledby="deliverables">
+          <h2 id="deliverables" className={H2}>{page.deliverables.h2}</h2>
+          {page.deliverables.intro && (
+            <p className="text-text/80 text-lg leading-relaxed max-w-3xl mb-6">{page.deliverables.intro}</p>
+          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {page.deliverables.items.map((item, idx) => (
+              <div key={item.title} className="rounded-2xl bg-bg-2 p-5 sm:p-6 flex flex-col gap-2">
+                <span className="font-mono text-xs text-muted">{String(idx + 1).padStart(2, '0')}</span>
+                <h3 className="font-semibold text-text text-lg leading-snug">{item.title}</h3>
+                <p className="text-text/75 leading-relaxed">{item.detail}</p>
+                {item.artifact && (
+                  <p className="mt-auto pt-2 text-xs font-mono text-accent">Формат: {item.artifact}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 5. Proof: dark block with case numbers */}
       <section className="mb-fluid-xl" aria-labelledby="proof">
@@ -230,7 +291,7 @@ export default function LandingView({ page }: { page: Landing }) {
 
       {/* 6. Price and facts — the block snippets and AI answers pick up */}
       <section className="mb-fluid-xl" aria-labelledby="price">
-        <h2 id="price" className={H2}>Сколько стоит и как устроено</h2>
+        <h2 id="price" className={H2}>{page.factsH2 ?? 'Сколько стоит и как устроено'}</h2>
         <dl className="rounded-2xl bg-bg-2 grid grid-cols-1 sm:grid-cols-2 overflow-hidden">
           {page.facts.map((f) => (
             <div key={f.label} className="flex flex-col gap-1 px-5 sm:px-7 py-4 border-b border-black/[0.06]">
@@ -244,7 +305,7 @@ export default function LandingView({ page }: { page: Landing }) {
 
       {/* 7. Who it's for / not for */}
       <section className="mb-fluid-xl" aria-labelledby="fit">
-        <h2 id="fit" className={H2}>Кому подойдёт</h2>
+        <h2 id="fit" className={H2}>{page.fitH2 ?? 'Кому подойдёт'}</h2>
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-3">
           <div className="rounded-2xl bg-bg-2 p-6 sm:p-7">
             <p className="eyebrow mb-4">Подойдёт, если</p>
