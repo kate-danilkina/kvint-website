@@ -44,7 +44,10 @@ function gitLastmod(relPath) {
   }
 }
 
-const blogEntries = parseEntries('lib/data/blog.ts')
+const blogEntries = [
+  ...parseEntries('lib/data/blog.ts'),
+  ...(fs.existsSync(path.join(ROOT, 'lib/data/blog-wave1.ts')) ? parseEntries('lib/data/blog-wave1.ts') : []),
+]
 const caseEntries = parseEntries('lib/data/cases.ts')
 
 const noindexBlogPaths = blogEntries
@@ -88,7 +91,10 @@ for (const [route, file] of Object.entries(STATIC_SOURCE_FILES)) {
   if (d) LASTMOD[route] = d
 }
 
-const landingsLastmod = gitLastmod('lib/data/landings.ts')
+const landingsLastmod = latestDate([
+  gitLastmod('lib/data/landings.ts'),
+  gitLastmod('lib/data/landings-services-new.ts'),
+]) || '2026-12-13'
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {

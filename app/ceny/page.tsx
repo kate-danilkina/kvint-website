@@ -13,13 +13,16 @@ interface PriceRow {
   price: string
   scope: string
   timing: string
+  group: string
   schemaPrice?: number
   priceFrom?: boolean
   monthly?: boolean
 }
 
 const rows: PriceRow[] = [
+  // Стратегия, аналитика и управление
   {
+    group: 'Стратегия, аналитика и управление',
     name: 'Разбор рекламы и воронки с основательницей',
     href: '/razbor',
     price: '10 000 ₽',
@@ -28,6 +31,7 @@ const rows: PriceRow[] = [
     schemaPrice: 10000,
   },
   {
+    group: 'Стратегия, аналитика и управление',
     name: 'Маркетинговый аудит',
     href: '/uslugi/marketingovyj-audit',
     price: 'от 5 000 ₽',
@@ -37,60 +41,217 @@ const rows: PriceRow[] = [
     priceFrom: true,
   },
   {
+    group: 'Стратегия, аналитика и управление',
     name: 'Маркетинговая стратегия',
     href: '/uslugi/marketingovaya-strategiya',
     price: 'от 40 000 ₽',
     scope: 'Изучаем клиентов, спрос и конкурентов, формулируем сегменты и предложение, выбираем каналы, считаем тестовый бюджет и метрики. Ведёт основательница',
-    timing: 'Точный срок после разбора',
+    timing: 'Срок после разбора',
     schemaPrice: 40000,
     priceFrom: true,
   },
   {
-    name: 'Сопровождение «Система Роста»',
+    group: 'Стратегия, аналитика и управление',
+    name: 'Маркетинговые исследования',
+    href: '/uslugi/marketingovye-issledovaniya',
+    price: 'от 50 000 ₽',
+    scope: 'Анализ рынка и спроса, глубинные интервью с клиентами и отказниками, тайный покупатель и конкурентная матрица',
+    timing: 'От 10 рабочих дней',
+    schemaPrice: 50000,
+    priceFrom: true,
+  },
+  {
+    group: 'Стратегия, аналитика и управление',
+    name: 'Стратегические сессии',
+    href: '/uslugi/strategicheskie-sessii',
+    price: 'от 70 000 ₽',
+    scope: 'Подготовка по цифрам, интервью с руководителями, фасилитация 1–2 дня онлайн или офлайн и дорожная карта на 6–12 месяцев',
+    timing: '1–2 дня + подготовка',
+    schemaPrice: 70000,
+    priceFrom: true,
+  },
+  {
+    group: 'Стратегия, аналитика и управление',
+    name: 'Аутсорсинг маркетинга «Система Роста»',
     href: '/uslugi/soprovozhdenie',
-    price: 'считаем после разбора',
-    scope: 'Ведём рекламу, Яндекс Карты, сайт, SEO и сквозную аналитику одной командой. Присылаем отчёт каждую неделю и открываем доступ к дашборду',
+    price: 'после разбора',
+    scope: 'Полный цикл одной командой: стратегия, трафик, SEO и GEO, контент, SMM, PR, сайты и сквозная BI‑аналитика. Еженедельный отчёт и живой дашборд',
     timing: 'Договор от 3 месяцев',
   },
   {
-    name: 'Яндекс Директ для B2B',
-    href: '/uslugi/yandex-direct',
-    price: 'от 45 000 ₽/мес',
-    scope: 'Собираем узкие запросы, настраиваем и ведём поиск и РСЯ, подключаем цели в Метрике и отчитываемся раз в неделю. Рекламный бюджет оплачиваете отдельно, от 60 000 ₽/мес',
-    timing: 'Помесячно',
-    schemaPrice: 45000,
+    group: 'Стратегия, аналитика и управление',
+    name: 'Сквозная аналитика и BI‑отчётность',
+    href: '/uslugi/skvoznaya-analitika-i-bi',
+    price: 'от 70 000 ₽',
+    scope: 'Связываем рекламные кабинеты, сайт, коллтрекинг и CRM в единые дашборды (Yandex DataLens, Power BI), чтобы видеть ROMI и CAC в деньгах',
+    timing: '2–4 недели',
+    schemaPrice: 70000,
     priceFrom: true,
-    monthly: true,
   },
+
+  // Performance и платный трафик
   {
-    name: 'Контекстная реклама (поиск и РСЯ)',
+    group: 'Performance и платный трафик',
+    name: 'Контекстная реклама (Яндекс Директ и Google Ads)',
     href: '/uslugi/kontekstnaya-reklama',
+    price: 'от 50 000 ₽/мес',
+    scope: 'Поиск и РСЯ в Яндекс Директе (РФ), Search и Performance Max в Google Ads (СНГ и зарубежные рынки). Раздельный учёт каналов, отсев спама и еженедельный контроль цены заявки',
+    timing: 'Помесячно',
+    schemaPrice: 50000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    group: 'Performance и платный трафик',
+    name: 'Реклама в Telegram (Telegram Ads и посевы)',
+    href: '/uslugi/reklama-v-telegram',
     price: 'от 45 000 ₽/мес',
-    scope: 'Запускаем и считаем поиск и РСЯ раздельно, отсекаем нецелевые показы и спам в CRM, контролируем цену заявки каждую неделю',
+    scope: 'Официальный кабинет Telegram Ads и посевы в проверенных каналах без накруток, маркировка рекламы (ERID/ОРД), учёт цены подписчика и заявки',
     timing: 'Помесячно',
     schemaPrice: 45000,
     priceFrom: true,
     monthly: true,
   },
   {
-    name: 'Продвижение на Яндекс Картах',
-    href: '/uslugi/prodvizhenie-na-kartah',
-    price: '20 000 ₽/мес',
-    scope: 'Оформляем карточку компании, связываем её с сайтом, налаживаем сбор отзывов, считаем звонки и маршруты в Метрике, готовим скрипты звонков',
+    group: 'Performance и платный трафик',
+    name: 'Таргетированная реклама (VK Реклама, myTarget)',
+    href: '/uslugi/targetirovannaya-reklama-vk',
+    price: 'от 35 000 ₽/мес',
+    scope: 'Настройка и ведение VK Рекламы (ВКонтакте, ОК и сеть бывшего myTarget), тестирование аудиторий и креативов, пиксель и передача заявок в CRM',
     timing: 'Помесячно',
-    schemaPrice: 20000,
+    schemaPrice: 35000,
+    priceFrom: true,
     monthly: true,
   },
   {
-    name: 'SEO и видимость в нейросетях',
+    group: 'Performance и платный трафик',
+    name: 'Таргет в Meta* и международный трафик (СНГ и мир)',
+    href: '/uslugi/mezhdunarodnyj-trafik-i-meta',
+    price: 'от 45 000 ₽/мес',
+    scope: 'Запуск Meta Ads* (Instagram*, Facebook*) и международного трафика строго для зарубежных рынков и СНГ с локализацией офферов и серверной аналитикой',
+    timing: 'Помесячно',
+    schemaPrice: 45000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    group: 'Performance и платный трафик',
+    name: 'Brandformance и медийная реклама',
+    href: '/uslugi/brandformance-i-medijnaya-reklama',
+    price: 'от 90 000 ₽/мес',
+    scope: 'Охватные медийные и видеокампании в связке с ретаргетингом и замером роста брендового спроса и post-view конверсий',
+    timing: 'Помесячно',
+    schemaPrice: 90000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    group: 'Performance и платный трафик',
+    name: 'Холодная лидогенерация (парсинг и аутрич)',
+    href: '/uslugi/holodnaya-lidogeneraciya',
+    price: 'от 45 000 ₽/мес',
+    scope: 'Сбор и валидация баз ЛПР, прогрев резервных доменов, цепочки персональных касаний в email/Telegram и передача тёплых диалогов в отдел продаж',
+    timing: 'Помесячно',
+    schemaPrice: 45000,
+    priceFrom: true,
+    monthly: true,
+  },
+
+  // Поиск, контент, SMM, PR и бренд
+  {
+    group: 'Поиск, контент, SMM, PR и бренд',
+    name: 'SEO и GEO‑продвижение (нейросети)',
     href: '/uslugi/seo-i-geo',
     price: 'от 60 000 ₽/мес',
-    scope: 'Проверяем сайт, собираем структуру страниц под услуги и отрасли, пишем тексты, чиним техническую базу, развиваем внешние площадки и раз в месяц замеряем позиции и ответы нейросетей',
+    scope: 'Аудит сайта, структура страниц под услуги и отрасли, тексты, техническая база, внешние упоминания и ежемесячный замер позиций и ответов Алисы AI, ChatGPT и Perplexity',
     timing: 'Помесячно',
     schemaPrice: 60000,
     priceFrom: true,
     monthly: true,
   },
+  {
+    group: 'Поиск, контент, SMM, PR и бренд',
+    name: 'Контент-стратегия и контент-маркетинг',
+    href: '/uslugi/kontent-strategiya',
+    price: 'от 50 000 ₽',
+    scope: 'Редполитика, контент-план на 3 месяца, экспертные статьи для блога, VC/Habr, кейсы с цифрами и дистрибуция',
+    timing: 'Разово или помесячно',
+    schemaPrice: 50000,
+    priceFrom: true,
+  },
+  {
+    group: 'Поиск, контент, SMM, PR и бренд',
+    name: 'SMM‑сопровождение',
+    href: '/uslugi/smm-soprovozhdenie',
+    price: 'от 50 000 ₽/мес',
+    scope: 'Упаковка площадок, контент-план, тексты, дизайн, регулярный постинг в Telegram, ВКонтакте и других соцсетях и работа с аудиторией',
+    timing: 'Помесячно',
+    schemaPrice: 50000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    group: 'Поиск, контент, SMM, PR и бренд',
+    name: 'PR‑сопровождение',
+    href: '/uslugi/pr-soprovozhdenie',
+    price: 'от 80 000 ₽/мес',
+    scope: 'Пресс-офис, медиакит, публикации и комментарии в деловых и отраслевых СМИ, авторские колонки, подкасты, конференции и репутация',
+    timing: 'От 3 месяцев',
+    schemaPrice: 80000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    group: 'Поиск, контент, SMM, PR и бренд',
+    name: 'Личный бренд основателя и экспертов',
+    href: '/uslugi/lichnyj-brend',
+    price: 'от 70 000 ₽/мес',
+    scope: 'Распаковка смыслов, позиционирование, ведение авторских каналов по коротким интервью с сохранением вашего голоса, СМИ и выступления',
+    timing: 'Помесячно',
+    schemaPrice: 70000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    group: 'Поиск, контент, SMM, PR и бренд',
+    name: 'Influence-маркетинг (реклама у блогеров)',
+    href: '/uslugi/influence-marketing',
+    price: 'от 40 000 ₽/мес',
+    scope: 'Подбор проверенных блогеров без накруток, переговоры, нативные ТЗ, маркировка ERID и таблица окупаемости по каждому автору',
+    timing: 'Помесячно',
+    schemaPrice: 40000,
+    priceFrom: true,
+    monthly: true,
+  },
+
+  // Сайты и продающая упаковка
+  {
+    group: 'Сайты и продающая упаковка',
+    name: 'Разработка сайтов и посадочных страниц',
+    href: '/uslugi/razrabotka-sajtov',
+    price: 'ленд от 70 000 ₽ · сайт от 130 000 ₽',
+    scope: 'Маркетинговый прототип, тексты, индивидуальный дизайн, адаптивная вёрстка (Tilda / Webflow / Next.js), SEO‑база, цели в Метрике и интеграция с CRM',
+    timing: 'От 10–14 дней (лендинг)',
+    schemaPrice: 70000,
+    priceFrom: true,
+  },
+  {
+    group: 'Сайты и продающая упаковка',
+    name: 'Презентации и КП на разных языках',
+    href: '/uslugi/prezentacii-i-kp',
+    price: 'от 15 000 ₽',
+    scope: 'Продающие КП, презентации компании и питч-деки на русском, английском и других языках: смыслы, структура, дизайн, PDF и редактируемый исходник',
+    timing: 'От 3–5 рабочих дней',
+    schemaPrice: 15000,
+    priceFrom: true,
+  },
+]
+
+const GROUP_ORDER = [
+  'Стратегия, аналитика и управление',
+  'Performance и платный трафик',
+  'Поиск, контент, SMM, PR и бренд',
+  'Сайты и продающая упаковка',
 ]
 
 const budgetFactors = [
@@ -100,11 +261,11 @@ const budgetFactors = [
   },
   {
     title: 'Рекламный бюджет на площадках',
-    text: 'От 60 000 ₽ в месяц. Вы пополняете кабинеты Яндекса, VK или Telegram напрямую со своего счёта, все доступы и статистика принадлежат вам',
+    text: 'От 60 000 ₽ в месяц. Вы пополняете кабинеты Яндекса, VK, Telegram или зарубежных площадок напрямую со своего счёта, все доступы и статистика принадлежат вам',
   },
   {
     title: 'Сайт, цели и учёт заявок',
-    text: 'Настраиваем цели в Яндекс Метрике и связываем их с CRM или таблицей лидов. Без этого видно только клики, а не цену обращения',
+    text: 'Настраиваем цели в Метрике / GA4 и связываем их с CRM или BI‑дашбордом. Без этого видно только клики, а не реальную цену обращения',
   },
   {
     title: 'Цена заявки и порог окупаемости',
@@ -115,23 +276,23 @@ const budgetFactors = [
 const faq = [
   {
     q: 'Почему у части услуг указана цена «от», а сопровождение считаете после разбора?',
-    a: 'Объём работы зависит от числа направлений, регионов, рекламных кабинетов и состояния сайта. Один регион и две услуги требуют меньше часов, чем пять сегментов по всей России. Точную сумму называем после разбора, до подписания договора',
+    a: 'Объём работы зависит от числа направлений, регионов, рекламных кабинетов, языков и состояния сайта. Точную смету называем после разбора, до подписания договора',
   },
   {
-    q: 'Входит ли рекламный бюджет в стоимость ведения Яндекс Директа?',
-    a: 'Нет. От 45 000 ₽ в месяц стоит настройка и ведение кампаний командой. Рекламный бюджет оплачивается отдельно напрямую в кабинет Яндекса, минимальный порог для теста в B2B составляет 60 000 ₽ в месяц',
+    q: 'Входит ли рекламный бюджет в стоимость ведения контекстной или таргетированной рекламы?',
+    a: 'Нет. Указанная в прайсе сумма (например, от 50 000 ₽/мес за контекст или от 45 000 ₽/мес за Telegram) — это работа команды по настройке, ведению и аналитике. Рекламный бюджет оплачивается отдельно напрямую на площадки',
   },
   {
     q: 'Как работает оплата разбора за 10 000 ₽ и гарантия возврата?',
     a: 'Стоимость разбора 10 000 ₽. Если по итогам созвона не найдём ни одной конкретной потери бюджета или заявок, вернём полную сумму',
   },
   {
-    q: 'Можно ли заказать только аудит или стратегию и внедрять своей командой?',
-    a: 'Да. После аудита или стратегии все таблицы, выводы и пошаговый план остаются у вас. Их может внедрить ваш штатный маркетолог или другой подрядчик',
+    q: 'Можно ли заказать одну услугу отдельно, например только презентацию, сайт или PR?',
+    a: 'Да. Вы можете взять любую услугу точечно (от КП за 15 000 ₽ до разработки сайта, стратсессии или запуска Telegram), а можете собрать команду под ключ в формате «Система Роста»',
   },
   {
     q: 'Кому принадлежат рекламные кабинеты, аналитика и контакты клиентов?',
-    a: 'Только вам. Кабинеты, счётчики Метрики, базы и полученные заявки оформляются на вашу компанию и остаются у вас при любом сценарии работы',
+    a: 'Только вам. Кабинеты, сайты, счётчики Метрики, BI‑дашборды, исходники и полученные заявки оформляются на вашу компанию и остаются у вас при любом сценарии работы',
   },
 ]
 
@@ -140,7 +301,7 @@ function offerCatalogLd() {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
     name: `Цены на услуги агентства «${company.name}»`,
-    description: 'Коммерческий прайс маркетингового агентства для B2B: разбор, аудит, стратегия, контекстная реклама, Карты, SEO и сопровождение',
+    description: 'Открытый прайс маркетингового агентства полного цикла «Квинт»: стратегия, исследования, BI, контекст, Telegram, таргет, SEO/GEO, SMM, PR, сайты и презентации',
     url: `${SITE_URL}/ceny`,
     itemListElement: rows.map((r, index) => {
       const priceSpec = r.schemaPrice
@@ -179,9 +340,9 @@ function offerCatalogLd() {
 }
 
 export const metadata: Metadata = {
-  title: 'Цены маркетингового агентства для B2B',
+  title: 'Цены маркетингового агентства полного цикла «Квинт»',
   description:
-    'Прайс агентства Квинт: разбор 10 000 ₽, аудит от 5 000 ₽, стратегия от 40 000 ₽, Директ от 45 000 ₽/мес, Карты 20 000 ₽/мес, SEO от 60 000 ₽/мес',
+    'Прайс агентства Квинт: разбор 10 000 ₽, аудит от 5 000 ₽, стратегия от 40 000 ₽, контекст от 50 000 ₽/мес, Telegram и Meta* от 45 000 ₽/мес, SMM от 50 000 ₽, PR от 80 000 ₽, сайты от 70 000 ₽, КП от 15 000 ₽',
 }
 
 export default function PricesPage() {
@@ -194,49 +355,63 @@ export default function PricesPage() {
         <p className="eyebrow mb-4">
           Прайс агентства · Актуально на <time dateTime="2026-12">декабрь 2026</time>
         </p>
-        <h1 className="section-title mb-6">Цены маркетингового агентства для B2B</h1>
+        <h1 className="section-title mb-6">Цены маркетингового агентства «Квинт»</h1>
         <p className="text-text/85 text-lg leading-relaxed max-w-3xl">
-          Работу начинаем с часового разбора рекламы и воронки с основательницей за 10 000 ₽.
-          Точную смету по услугам называем после разбора, когда понятны объём, число каналов и состояние аналитики.
-          Рекламный бюджет оплачиваете отдельно напрямую в кабинеты площадок, от 60 000 ₽ в месяц.
-          Отчёт присылаем каждую неделю, а показатели по каналам открыты в дашборде круглосуточно
+          Работаем с B2B, сложными нишами, премиумом, медициной и B2C. Стартуем с часового разбора рекламы и воронки с основательницей за 10 000 ₽.
+          Точную смету фиксируем после разбора, когда понятны объём, число каналов и состояние аналитики.
+          Рекламные бюджеты оплачиваете отдельно напрямую в кабинеты площадок
         </p>
       </header>
 
-      {/* Pricing table */}
-      <section className="mb-fluid-xl" aria-labelledby="price-table">
-        <h2 id="price-table" className="section-title !text-step-3 mb-fluid-s">Сводная таблица услуг</h2>
-        <div
-          className="overflow-x-auto rounded-2xl bg-bg-2 p-5 sm:p-6"
-          tabIndex={0}
-          role="region"
-          aria-label="Сводная таблица услуг и цен"
-        >
-          <table className="w-full min-w-[680px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-black/10 text-xs font-mono uppercase tracking-wide text-muted">
-                <th scope="col" className="pb-3 pr-6 font-normal w-[24%]">Услуга</th>
-                <th scope="col" className="pb-3 pr-6 font-normal w-[18%]">Стоимость</th>
-                <th scope="col" className="pb-3 pr-6 font-normal w-[42%]">Что входит</th>
-                <th scope="col" className="pb-3 font-normal w-[16%]">Срок и формат</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.name} className="border-b border-black/[0.07] last:border-b-0 align-top">
-                  <td className="py-4 pr-6">
-                    <Link href={r.href} className="text-text font-medium link-underline">
-                      {r.name}
-                    </Link>
-                  </td>
-                  <td className="py-4 pr-6 font-mono text-text whitespace-nowrap">{r.price}</td>
-                  <td className="py-4 pr-6 text-text/75 leading-relaxed">{r.scope}</td>
-                  <td className="py-4 text-muted font-mono text-xs">{r.timing}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {/* Pricing tables by category */}
+      <section className="mb-fluid-xl flex flex-col gap-10" aria-labelledby="price-table">
+        <h2 id="price-table" className="section-title !text-step-3">Прайс по направлениям</h2>
+
+        {GROUP_ORDER.map((groupName) => {
+          const groupRows = rows.filter((r) => r.group === groupName)
+          return (
+            <div key={groupName}>
+              <h3 className="font-display font-bold uppercase text-text text-xl tracking-tight mb-4">
+                {groupName}
+              </h3>
+              <div
+                className="overflow-x-auto rounded-2xl bg-bg-2 p-5 sm:p-6"
+                tabIndex={0}
+                role="region"
+                aria-label={`Прайс: ${groupName}`}
+              >
+                <table className="w-full min-w-[680px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-black/10 text-xs font-mono uppercase tracking-wide text-muted">
+                      <th scope="col" className="pb-3 pr-6 font-normal w-[26%]">Услуга</th>
+                      <th scope="col" className="pb-3 pr-6 font-normal w-[19%]">Стоимость</th>
+                      <th scope="col" className="pb-3 pr-6 font-normal w-[39%]">Что входит</th>
+                      <th scope="col" className="pb-3 font-normal w-[16%]">Срок и формат</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {groupRows.map((r) => (
+                      <tr key={r.name} className="border-b border-black/[0.07] last:border-b-0 align-top">
+                        <td className="py-4 pr-6">
+                          <Link href={r.href} className="text-text font-medium link-underline">
+                            {r.name}
+                          </Link>
+                        </td>
+                        <td className="py-4 pr-6 font-mono text-text">{r.price}</td>
+                        <td className="py-4 pr-6 text-text/75 leading-relaxed">{r.scope}</td>
+                        <td className="py-4 text-muted font-mono text-xs">{r.timing}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )
+        })}
+
+        <p className="text-xs font-mono text-muted leading-relaxed max-w-3xl">
+          *Meta Platforms Inc. (Facebook и Instagram) признана экстремистской организацией и запрещена на территории РФ. Настройка рекламы в Meta Ads* оказывается исключительно для зарубежных рынков и стран СНГ.
+        </p>
       </section>
 
       {/* Budget structure + link to informational blog post */}
@@ -306,8 +481,8 @@ export default function PricesPage() {
         <h2 className="eyebrow mb-3">Смотрите также</h2>
         <ul className="flex flex-wrap gap-2">
           {[
-            { href: '/uslugi', label: 'Все услуги' },
-            { href: '/otrasli', label: 'Отрасли B2B' },
+            { href: '/uslugi', label: 'Все 20 услуг' },
+            { href: '/otrasli', label: 'Отрасли' },
             { href: '/cases', label: 'Кейсы с цифрами' },
             { href: '/blog', label: 'Блог' },
             { href: '/razbor', label: 'Разбор с основательницей' },

@@ -169,8 +169,8 @@ export const cases: Case[] = [
       'Расход за октябрь в кейсе не приводим: в выгрузках его нет',
     ],
     relatedLinks: [
-      { href: '/uslugi/yandex-direct', label: 'Яндекс Директ для B2B' },
-      { href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама' },
+      { href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама (Директ и Google Ads)' },
+      { href: '/uslugi/razrabotka-sajtov', label: 'Разработка сайтов и лендингов' },
       { href: '/ceny', label: 'Цены на услуги' },
       { href: '/blog', label: 'Блог' },
     ],
@@ -303,7 +303,7 @@ export const cases: Case[] = [
       'Яндекс Директ, отчёт по всем кампаниям, включая архивные: 1 июня — 27 октября 2026',
     ],
     relatedLinks: [
-      { href: '/uslugi/prodvizhenie-na-kartah', label: 'Продвижение на Яндекс Картах' },
+      { href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама (Директ и Google Ads)' },
       { href: '/otrasli/mebelnoe-proizvodstvo', label: 'Мебельное производство' },
       { href: '/otrasli/proizvodstvo', label: 'Производство' },
       { href: '/ceny', label: 'Цены на услуги' },
@@ -414,7 +414,7 @@ export const cases: Case[] = [
     relatedLinks: [
       { href: '/otrasli/it-b2b', label: 'IT и SaaS' },
       { href: '/otrasli/it-integratory', label: 'IT‑интеграторы' },
-      { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
+      { href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама' },
       { href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия' },
     ],
   },
@@ -576,7 +576,7 @@ export const cases: Case[] = [
     relatedLinks: [
       { href: '/otrasli/hr-autsorsing', label: 'HR‑аутсорсинг' },
       { href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия' },
-      { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
+      { href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама' },
       { href: '/ceny', label: 'Цены' },
     ],
   },
@@ -690,7 +690,7 @@ export const cases: Case[] = [
     relatedLinks: [
       { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети' },
       { href: '/otrasli/hr-autsorsing', label: 'HR‑аутсорсинг' },
-      { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
+      { href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама' },
       { href: '/ceny', label: 'Цены' },
     ],
   },

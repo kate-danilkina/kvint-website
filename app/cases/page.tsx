@@ -84,10 +84,12 @@ export default function CasesPage() {
             <h2 className="eyebrow mb-3">Услуги, отрасли и цены</h2>
             <ul className="flex flex-wrap gap-2">
               {[
+                { href: '/uslugi', label: 'Все услуги' },
                 { href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия' },
-                { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
-                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты' },
+                { href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама' },
+                { href: '/uslugi/reklama-v-telegram', label: 'Реклама в Telegram' },
                 { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети' },
+                { href: '/uslugi/razrabotka-sajtov', label: 'Разработка сайтов' },
                 { href: '/otrasli/proizvodstvo', label: 'Производство' },
                 { href: '/otrasli/mebelnoe-proizvodstvo', label: 'Мебельное производство' },
                 { href: '/ceny', label: 'Цены' },

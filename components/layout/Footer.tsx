@@ -23,9 +23,9 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-3 text-sm text-white/60 leading-relaxed">
-              Маркетинговое агентство для B2B
+              Маркетинговое агентство полного цикла:
               <br />
-              со сложным продуктом
+              B2B, сложные ниши, премиум, медицина и B2C
             </p>
           </div>
 
@@ -34,15 +34,15 @@ export default function Footer() {
             <p className="eyebrow mb-4 !text-white/45">Услуги и отрасли</p>
             <nav aria-label="Услуги и отрасли" className="flex flex-col gap-2.5">
               {[
-                { href: '/uslugi', label: 'Все услуги' },
-                { href: '/uslugi/marketingovyj-audit', label: 'Маркетинговый аудит' },
-                { href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия' },
-                { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
-                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты' },
-                { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети' },
-                { href: '/otrasli', label: 'Все отрасли' },
+                { href: '/uslugi', label: 'Все 20 услуг' },
+                { href: '/uslugi/marketingovaya-strategiya', label: 'Стратегия и исследования' },
+                { href: '/uslugi/kontekstnaya-reklama', label: 'Контекст (Директ и Google)' },
+                { href: '/uslugi/reklama-v-telegram', label: 'Telegram и таргет' },
+                { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети (GEO)' },
+                { href: '/uslugi/smm-soprovozhdenie', label: 'SMM, PR и контент' },
+                { href: '/uslugi/razrabotka-sajtov', label: 'Сайты, лендинги и КП' },
+                { href: '/otrasli', label: 'Отрасли' },
                 { href: '/otrasli/proizvodstvo', label: 'Производство' },
-                { href: '/otrasli/mebelnoe-proizvodstvo', label: 'Мебельное производство' },
                 { href: '/otrasli/it-b2b', label: 'IT и SaaS' },
                 { href: '/otrasli/hr-autsorsing', label: 'HR‑аутсорсинг' },
               ].map((l) => (

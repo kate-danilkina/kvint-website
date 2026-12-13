@@ -1,16 +1,23 @@
 export const services = [
-  { id: 'performance', href: '/uslugi/yandex-direct', label: 'Реклама на заявки', when: 'Сегодня заявки есть, завтра тишина' },
-  { id: 'seo', href: '/uslugi/seo-i-geo', label: 'SEO: продвижение в поиске', when: 'Нужен канал, который со временем приносит заявки без оплаты за клик' },
-  { id: 'web', label: 'Разработка сайтов', when: 'Сайт не продаёт: посетители есть, заявок мало' },
-  { id: 'smm', label: 'Соцсети', when: 'Клиенты выбирают вас по соцсетям и отзывам' },
-  { id: 'strategy', href: '/uslugi/marketingovyj-audit', label: 'Стратегия и аудит', when: 'Маркетинг съедает больше, чем приносит' },
-  { id: 'brandformance', label: 'Реклама на узнаваемость и заявки', when: 'Продукт новый, о нём пока не знают' },
-  { id: 'influence', label: 'Реклама у блогеров', when: 'Покупатели верят блогерам больше, чем рекламе' },
-  { id: 'personal-brand', label: 'Личный бренд', when: 'Продаёт основатель, и клиенты хотят видеть его' },
-  { id: 'research', href: '/uslugi/marketingovaya-strategiya', label: 'Исследование клиентов и конкурентов', when: 'Непонятно, кто покупает и почему уходит к конкурентам' },
-  { id: 'comms-strategy', href: '/uslugi/marketingovaya-strategiya', label: 'Коммуникационная стратегия', when: 'В каждом канале вы говорите о себе по-разному' },
-  { id: 'strategic-sessions', href: '/uslugi/marketingovaya-strategiya', label: 'Стратегические сессии', when: 'Руководители по-разному видят цели' },
-  { id: 'presentations', label: 'Презентации', when: 'Сложный продукт продаёте на встречах, и цена становится барьером' },
+  { id: 'audit', href: '/uslugi/marketingovyj-audit', label: 'Маркетинговый аудит', when: 'Реклама идёт, а где теряются деньги — непонятно' },
+  { id: 'strategy', href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия', when: 'Нужен маршрут: сегменты, офферы, каналы и бюджет на тест' },
+  { id: 'research', href: '/uslugi/marketingovye-issledovaniya', label: 'Маркетинговые исследования', when: 'Запускаете новый продукт или не понимаете, почему клиенты уходят к конкурентам' },
+  { id: 'strategic-sessions', href: '/uslugi/strategicheskie-sessii', label: 'Стратегические сессии', when: 'Руководители по-разному видят цели и приоритеты развития' },
+  { id: 'bi', href: '/uslugi/skvoznaya-analitika-i-bi', label: 'Сквозная аналитика и BI', when: 'Нужно видеть путь каждого рубля от клика до оплаты в CRM' },
+  { id: 'context', href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама (Яндекс Директ и Google Ads)', when: 'Продукт уже ищут в поиске в РФ, СНГ или за рубежом' },
+  { id: 'telegram', href: '/uslugi/reklama-v-telegram', label: 'Реклама в Telegram (Ads и посевы)', when: 'Ваша аудитория читает Telegram-каналы и нужен управляемый трафик' },
+  { id: 'vk', href: '/uslugi/targetirovannaya-reklama-vk', label: 'Таргет (VK Реклама, myTarget)', when: 'Нужен дополнительный поток заявок из соцсетей и сервисов VK' },
+  { id: 'intl', href: '/uslugi/mezhdunarodnyj-trafik-i-meta', label: 'Таргет в Meta* и международный трафик', when: 'Выходите на рынки СНГ, ОАЭ, Европы или США' },
+  { id: 'brandformance', href: '/uslugi/brandformance-i-medijnaya-reklama', label: 'Brandformance и медийная реклама', when: 'Продукт новый или горячий спрос в поиске уже выбран' },
+  { id: 'outreach', href: '/uslugi/holodnaya-lidogeneraciya', label: 'Холодная лидогенерация (парсинг и аутрич)', when: 'Нужно точечно выйти на ЛПР конкретных B2B‑компаний' },
+  { id: 'seo', href: '/uslugi/seo-i-geo', label: 'SEO и GEO‑продвижение (нейросети)', when: 'Нужны заявки из поиска и упоминания в ответах Алисы AI и ChatGPT' },
+  { id: 'content', href: '/uslugi/kontent-strategiya', label: 'Контент-стратегия и контент-маркетинг', when: 'Нужны сильные статьи, кейсы и блог, которые приводят и греют клиентов' },
+  { id: 'smm', href: '/uslugi/smm-soprovozhdenie', label: 'SMM‑сопровождение', when: 'Клиенты оценивают вас по соцсетям и принимают решение там' },
+  { id: 'pr', href: '/uslugi/pr-soprovozhdenie', label: 'PR‑сопровождение', when: 'Нужны публикации в деловых СМИ, колонки, выступления и статус на рынке' },
+  { id: 'personal-brand', href: '/uslugi/lichnyj-brend', label: 'Личный бренд основателя и экспертов', when: 'Клиенты покупают у человека, но на ведение каналов нет времени' },
+  { id: 'influence', href: '/uslugi/influence-marketing', label: 'Influence-маркетинг (блогеры)', when: 'Покупатели доверяют рекомендациям лидеров мнений больше прямой рекламы' },
+  { id: 'web', href: '/uslugi/razrabotka-sajtov', label: 'Разработка сайтов и лендингов', when: 'Сайт не продаёт: трафик есть, заявок мало' },
+  { id: 'presentations', href: '/uslugi/prezentacii-i-kp', label: 'Презентации и КП на разных языках', when: 'Продаёте на встречах, тендерах или зарубежных рынках, и КП решает исход сделки' },
 ]
 
 export const audiences = [
@@ -58,7 +65,7 @@ export const processSteps = [
 export const faq = [
   {
     q: 'Сколько стоит работа?',
-    a: 'Цены есть на странице «Цены»: аудит от 5 000 ₽, стратегия от 40 000 ₽, Яндекс Директ от 45 000 ₽ в месяц. Сопровождение «Система Роста» считаем после разбора: цена зависит от числа каналов и объёма работы, договор от 3 месяцев. Рекламный бюджет оплачиваете отдельно, от 60 000 ₽ в месяц',
+    a: 'Цены открыты на странице «Цены»: аудит от 5 000 ₽, стратегия от 40 000 ₽, контекстная реклама от 50 000 ₽/мес, Telegram и международный трафик от 45 000 ₽/мес, SMM от 50 000 ₽/мес, PR от 80 000 ₽/мес, лендинги от 70 000 ₽, сайты от 130 000 ₽, КП и презентации от 15 000 ₽. Сопровождение «Система Роста» считаем после разбора',
   },
   {
     q: 'Что я получу на разборе?',

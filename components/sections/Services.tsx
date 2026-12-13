@@ -8,8 +8,8 @@ export default function Services() {
     <section className="py-fluid-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading className="section-title mb-3">Что делаем</SectionHeading>
-        <p className="text-muted max-w-xl mb-fluid-l">
-          Сначала находим, где теряются деньги, потом подбираем инструменты под задачу: от рекламы до сайта и аналитики
+        <p className="text-muted max-w-2xl mb-fluid-l">
+          Маркетинговое агентство полного цикла для B2B, сложных ниш, премиума, медицины и B2C. Сначала находим, где теряются деньги, потом подбираем инструменты под задачу
         </p>
 
         <div className="border-t border-black/10">
@@ -19,7 +19,7 @@ export default function Services() {
               <Link href="/uslugi/soprovozhdenie" className="font-semibold text-text text-lg link-underline">Система Роста</Link>
               <Badge variant="flagship">Флагман</Badge>
             </div>
-            <p className="text-muted md:text-text/80">Разбор, реклама, сайт, Яндекс Карты и аналитика в одной команде. Отчёт каждую неделю</p>
+            <p className="text-muted md:text-text/80">Аутсорсинг маркетинга полного цикла одной командой: стратегия, трафик, SEO/GEO, контент, PR, сайты и BI‑аналитика. Отчёт каждую неделю</p>
           </div>
 
           {/* Column heads */}
@@ -33,25 +33,18 @@ export default function Services() {
               key={s.id}
               className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-1 md:gap-10 py-4 border-b border-black/[0.07]"
             >
-              {'href' in s && s.href ? (
-                <Link href={s.href} className="text-text font-medium link-underline self-start">{s.label}</Link>
-              ) : (
-                <span className="text-text font-medium">{s.label}</span>
-              )}
+              <Link href={s.href} className="text-text font-medium link-underline self-start">{s.label}</Link>
               <span className="text-muted">{s.when}</span>
             </div>
           ))}
-
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-1 md:gap-10 py-4 border-b border-black/[0.07]">
-            <Link href="/uslugi/prodvizhenie-na-kartah" className="text-text font-medium link-underline self-start">
-              Яндекс Карты
-            </Link>
-            <span className="text-muted">Клиенты ищут вас по городу и звонят напрямую из карточки</span>
-          </div>
         </div>
 
+        <p className="mt-4 text-xs font-mono text-muted">
+          *Meta Platforms Inc. (Facebook, Instagram) признана экстремистской организацией и запрещена в РФ. Реклама в Meta Ads* запускается только для зарубежных рынков и СНГ.
+        </p>
+
         <div className="mt-6 flex flex-wrap gap-6 text-sm">
-          <Link href="/uslugi" className="link-underline text-text font-medium">Все услуги</Link>
+          <Link href="/uslugi" className="link-underline text-text font-medium">Все 20 услуг по категориям</Link>
           <Link href="/ceny" className="link-underline text-text font-medium">Прайс и стоимость</Link>
         </div>
       </div>

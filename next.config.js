@@ -16,6 +16,16 @@ const nextConfig = {
         destination: 'https://kvint.agency/:path*',
         statusCode: 301,
       },
+      {
+        source: '/uslugi/yandex-direct',
+        destination: '/uslugi/kontekstnaya-reklama',
+        statusCode: 301,
+      },
+      {
+        source: '/uslugi/prodvizhenie-na-kartah',
+        destination: '/uslugi/seo-i-geo',
+        statusCode: 301,
+      },
     ]
   },
   async headers() {
