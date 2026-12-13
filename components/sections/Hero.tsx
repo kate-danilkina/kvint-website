@@ -57,7 +57,7 @@ export default function Hero() {
           {/* Left: offer */}
           <div className="min-w-0">
             <p className="text-muted text-lg leading-relaxed mb-10 max-w-xl">
-              Считаем окупаемость до старта. Если не видим, как вернуть вложения минимум в 3–5 раз, за проект не берёмся
+              Считаем цену клиента и окупаемость до запуска. Если экономика не сходится, говорим прямо и не берём проект
             </p>
 
             {/* Stats */}

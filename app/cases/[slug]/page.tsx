@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import ContactSection from '@/components/sections/ContactSection'
+import { CaseChartBySlug } from '@/components/visuals/CaseCharts'
 import { cases, getCaseBySlug, type Case, type CaseComparison, type CaseMonthly } from '@/lib/data/cases'
 import { breadcrumbLd, JsonLd, SITE_URL, company, metaDescription } from '@/lib/seo'
 
@@ -321,10 +322,13 @@ export default function CasePage({ params }: Props) {
 
             {c.comparison && (
               <Block title="Что получили">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {c.comparison.map((row) => (
-                    <ComparisonRow key={row.metric} row={row} />
-                  ))}
+                <div className="flex flex-col gap-4">
+                  <CaseChartBySlug slug={c.slug} />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {c.comparison.map((row) => (
+                      <ComparisonRow key={row.metric} row={row} />
+                    ))}
+                  </div>
                 </div>
               </Block>
             )}

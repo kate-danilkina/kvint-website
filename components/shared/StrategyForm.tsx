@@ -21,11 +21,12 @@ interface FormData {
 }
 
 const niches = [
-  'IT / SaaS / B2B',
-  'Премиум-ритейл',
+  'IT и SaaS',
   'Производство',
-  'Недвижимость',
-  'Медицина и здоровье',
+  'Промышленная автоматизация',
+  'HR и кадровые агентства',
+  'Бухгалтерия и консалтинг',
+  'Логистика и опт',
   'Другое',
 ]
 
@@ -72,7 +73,7 @@ export default function StrategyForm({ idPrefix = '', prefill = '' }: Props = {}
         <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-4">
           <Check size={32} className="text-accent" />
         </div>
-        <h3 className="text-xl font-bold text-text mb-2">Заявка отправлена!</h3>
+        <h3 className="text-xl font-bold text-text mb-2">Заявка отправлена</h3>
         <p className="text-muted text-sm">
           Спасибо, скоро свяжемся с вами.{' '}
           Пока можно посмотреть наши{' '}

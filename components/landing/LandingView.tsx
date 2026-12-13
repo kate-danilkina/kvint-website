@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check, Minus, Plus } from 'lucide-react'
 import PageShell from '@/components/landing/PageShell'
 import Breadcrumbs from '@/components/landing/Breadcrumbs'
 import { DiagnosticButton } from '@/components/landing/CtaBlock'
+import { LandingChartBySlug } from '@/components/visuals/CaseCharts'
 import { blogPosts } from '@/lib/data/blog'
 import { cases } from '@/lib/data/cases'
 import { type Landing, landingPath, landingByPath } from '@/lib/data/landings'
@@ -260,6 +261,10 @@ export default function LandingView({ page }: { page: Landing }) {
             </dl>
           )}
           {page.proof.note && <p className="font-mono text-xs text-white/45 leading-relaxed max-w-3xl">{page.proof.note}</p>}
+        </div>
+
+        <div className="mt-4">
+          <LandingChartBySlug slug={page.slug} />
         </div>
 
         {pageCases.length > 0 && (

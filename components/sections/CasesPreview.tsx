@@ -10,7 +10,7 @@ export default function CasesPreview() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <SectionHeading className="section-title mb-3">Кейсы</SectionHeading>
-            <p className="text-text/75 max-w-xl">Что было, что сделали и что получили: реальные цифры и периоды</p>
+            <p className="text-text/75 max-w-xl">Что было, что сделали и что получили: цифры из кабинетов и периоды</p>
           </div>
           <Link
             href="/cases"

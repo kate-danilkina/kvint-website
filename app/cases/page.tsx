@@ -86,7 +86,7 @@ export default function CasesPage() {
               {[
                 { href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия' },
                 { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
-                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты и 2ГИС' },
+                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты' },
                 { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети' },
                 { href: '/otrasli/proizvodstvo', label: 'Производство' },
                 { href: '/otrasli/mebelnoe-proizvodstvo', label: 'Мебельное производство' },
