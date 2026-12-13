@@ -692,6 +692,108 @@ export function ConversionSpamChart({ caseHref, caseLabel }: ChartProps = {}) {
   )
 }
 
+export function TeplyHlebEcosystemChart() {
+  const cjmSteps = [
+    { num: '01', title: 'Заселение и вход', lines: ['Коробка новосёла от УК', 'или QR в зале 40–50 м²', 'и на «Хлебной доске»'] },
+    { num: '02', title: 'Чат адреса (ТГ)', lines: ['Ветки: «Мамы», «Хвостики»,', '«Фрилансеры», «Важное»', '+ рекламный день района'] },
+    { num: '03', title: 'Офлайн и залы', lines: ['«Тихие часы» (10–16ч),', '«Мамские среды», лекции', '«Сосед-Эксперт», двор'] },
+    { num: '04', title: 'Привычка и LTV', lines: ['«Тёплые булки» (1=1 ₽),', 'доставка 15–20 мин,', 'грейды 3–5–7–10%'] },
+  ]
+
+  const scenarios = [
+    { code: 'Сценарий А', seg: 'Мамы и семьи', action: '«Мамские среды» без детей, комбо «Прогулка» −10%, доставка завтраков' },
+    { code: 'Сценарий Б', seg: 'Владельцы собак', action: 'Ветка «Хвостики», лекции с кинологом, купоны груминга в коробке новосёла' },
+    { code: 'Сценарий В', seg: 'Фрилансеры', action: '«Тихие часы» в будни 10:00–16:00, подписка на фильтр-кофе, фокус-зона' },
+  ]
+
+  return (
+    <ChartCard
+      eyebrow="Спецпроект · 30 точек · 40–50 м² · 30–50 тыс. жителей ЖК"
+      title="Путь жителя ЖК (CJM) и матрица запуска на 30 адресов"
+      source="Архитектура стратегического спецпроекта «Тёплый хлеб» (декабрь 2026). Модель удержания и гиперлокального B2B‑хаба без выдуманных цифр выручки"
+    >
+      <div className="space-y-4">
+        <div className="overflow-x-auto -mx-2 px-2">
+          <svg
+            viewBox="0 0 680 154"
+            className="w-full min-w-[540px] h-auto"
+            role="img"
+            aria-label="Схема пути жителя ЖК из 4 этапов: заселение и коробка новосёла, чат адреса в Telegram с ветками по интересам, офлайн-события и тайм-шеринг зала 40–50 м², повторные заказы с валютой Тёплые булки 1 к 1"
+          >
+            {cjmSteps.map((st, i) => {
+              const x = i * 172
+              return (
+                <g key={st.num}>
+                  <rect
+                    x={x}
+                    y={6}
+                    width={156}
+                    height={140}
+                    rx={12}
+                    fill={i === 3 ? '#111114' : '#ECEBE6'}
+                  />
+                  <text
+                    x={x + 14}
+                    y={28}
+                    fill={i === 3 ? '#60A5FA' : '#1561E0'}
+                    fontSize="11"
+                    fontWeight="700"
+                    fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  >
+                    {st.num}
+                  </text>
+                  <text
+                    x={x + 14}
+                    y={50}
+                    fill={i === 3 ? '#FFFFFF' : '#111114'}
+                    fontSize="12.5"
+                    fontWeight="700"
+                    fontFamily="system-ui, -apple-system, sans-serif"
+                  >
+                    {st.title}
+                  </text>
+                  {st.lines.map((ln, li) => (
+                    <text
+                      key={li}
+                      x={x + 14}
+                      y={74 + li * 20}
+                      fill={i === 3 ? 'rgba(255,255,255,0.78)' : 'rgba(17,17,20,0.75)'}
+                      fontSize="10.5"
+                      fontFamily="system-ui, -apple-system, sans-serif"
+                    >
+                      {ln}
+                    </text>
+                  ))}
+                  {i < cjmSteps.length - 1 && (
+                    <path
+                      d={`M ${x + 158} 76 L ${x + 170} 76 M ${x + 165} 71 L ${x + 170} 76 L ${x + 165} 81`}
+                      stroke="#1561E0"
+                      strokeWidth="1.8"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  )}
+                </g>
+              )
+            })}
+          </svg>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {scenarios.map((sc) => (
+            <div key={sc.code} className="rounded-xl bg-[#ECEBE6]/65 p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">{sc.code}</p>
+              <p className="font-semibold text-text text-sm mt-1">{sc.seg}</p>
+              <p className="text-xs text-text/75 leading-relaxed mt-1.5">{sc.action}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </ChartCard>
+  )
+}
+
 export function CaseChartBySlug({ slug }: { slug: string }) {
   switch (slug) {
     case 'kadry-online-seo':
@@ -702,6 +804,8 @@ export function CaseChartBySlug({ slug }: { slug: string }) {
       return <MapsCallsChart />
     case 'audioshkola-dj-gruva':
       return <ConversionSpamChart />
+    case 'teply-hleb':
+      return <TeplyHlebEcosystemChart />
     default:
       return null
   }

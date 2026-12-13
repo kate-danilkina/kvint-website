@@ -320,7 +320,7 @@ export default function CasePage({ params }: Props) {
               )}
             </Block>
 
-            {c.comparison && (
+            {c.comparison ? (
               <Block title="Что получили">
                 <div className="flex flex-col gap-4">
                   <CaseChartBySlug slug={c.slug} />
@@ -331,6 +331,12 @@ export default function CasePage({ params }: Props) {
                   </div>
                 </div>
               </Block>
+            ) : (
+              c.slug === 'teply-hleb' && (
+                <Block title="Схема и матрица">
+                  <CaseChartBySlug slug={c.slug} />
+                </Block>
+              )
             )}
 
             {c.monthly && (
@@ -387,10 +393,12 @@ export default function CasePage({ params }: Props) {
 
             <Block title="Другие кейсы">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-                {cases
-                  .filter((other) => other.slug !== c.slug)
-                  .slice(0, 4)
-                  .map((other) => (
+                {(() => {
+                  const others = cases.filter((other) => other.slug !== c.slug)
+                  const idx = cases.findIndex((item) => item.slug === c.slug)
+                  const rotated = [...others.slice(idx % others.length), ...others.slice(0, idx % others.length)]
+                  return rotated.slice(0, 4)
+                })().map((other) => (
                     <Link
                       key={other.slug}
                       href={`/cases/${other.slug}`}

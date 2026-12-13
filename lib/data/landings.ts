@@ -357,7 +357,7 @@ const coreServices: Landing[] = [
         'Нет времени рассказать о продукте и клиентах: без этого стратегия выйдет общей',
       ],
     },
-    caseSlugs: ['ai-saas-startup', 'hr-consulting-webinar'],
+    caseSlugs: ['ai-saas-startup', 'hr-consulting-webinar', 'teply-hleb'],
     faq: [
       {
         q: 'Сколько стоит маркетинговая стратегия?',

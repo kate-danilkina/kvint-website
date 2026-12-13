@@ -148,7 +148,7 @@ export function GET() {
     `Хаб отраслей: ${url('/otrasli')}`,
     '',
     ...industries.flatMap(formatLanding),
-    '## Кейсы с цифрами и честными оговорками (6 проектов)',
+    `## Кейсы с цифрами и честными оговорками (${cases.length} проектов)`,
     `Все кейсы: ${url('/cases')}`,
     '',
     ...cases.flatMap(formatCase),
