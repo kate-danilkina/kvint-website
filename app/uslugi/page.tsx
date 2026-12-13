@@ -14,7 +14,7 @@ const guide = [
   { situation: 'Подрядчиков несколько, а за заявки не отвечает никто', href: '/uslugi/soprovozhdenie', label: 'Аутсорсинг маркетинга «Система Роста»' },
   { situation: 'Нужны заявки из поиска Яндекса', href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
   { situation: 'Ищете подрядчика для поиска и РСЯ, который считает цену заявки', href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама' },
-  { situation: 'Клиенты ищут вас по городу и приезжают на адрес', href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты и 2ГИС' },
+  { situation: 'Клиенты ищут вас по городу и приезжают на адрес', href: '/uslugi/prodvizhenie-na-kartah', label: 'Продвижение на Яндекс Картах' },
   { situation: 'Нужны заявки из поиска и видимость в ответах Алисы AI и ChatGPT', href: '/uslugi/seo-i-geo', label: 'SEO и GEO‑продвижение' },
 ]
 
