@@ -3,8 +3,8 @@ import { landingByPath, services, type Landing } from '@/lib/data/landings'
 
 /**
  * Curated priority mapping per service/industry slug.
- * Listed slugs appear first (when present and indexable in `blogPosts`), so every Sprint 1–3
- * article surfaces on relevant commercial/industry pages without orphans. Upcoming Sprint 3
+ * Listed slugs appear first (when present and indexable in `blogPosts`), so every Sprint 1–4
+ * article surfaces on relevant commercial/industry pages without orphans. Upcoming Sprint 4
  * slugs activate automatically as soon as they are added to `lib/data/blog.ts`.
  */
 export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
@@ -15,28 +15,31 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
     'prodvizhenie-sajta-v-yandekse',
   ],
   'yandex-direct': [
+    'kontekstnaya-reklama-kak-ustroena',
     'stoimost-yandex-direct-v-mesyac',
-    'skolko-stoit-zayavka-b2b-direct-2026',
     'utm-metki-chto-eto-kak-nastroit',
-    'lidogeneratsiya-dlya-biznesa',
+    'skolko-stoit-zayavka-b2b-direct-2026',
     'reklama-v-yandex-direct-kak-zapustit',
   ],
   'kontekstnaya-reklama': [
+    'kontekstnaya-reklama-kak-ustroena',
     'reklama-v-yandex-direct-kak-zapustit',
+    'schetchik-yandex-metrika-ustanovka',
     'nastroika-yandex-direct-pervyj-mesyac',
     'yandex-direct-cost-b2b-2026',
-    'utm-metki-chto-eto-kak-nastroit',
   ],
   'prodvizhenie-na-kartah': [
+    'otzyvy-na-yandeks-kartah-moderatsiya-otvet',
     'yandex-biznes-reklama-kak-rabotaet',
     'prodvizhenie-na-kartah-stoimost',
     'yandex-biznes-kartochka-sozdanie',
   ],
   'marketingovyj-audit': [
+    'crm-dlya-biznesa-svyaz-s-reklamoj',
+    'schetchik-yandex-metrika-ustanovka',
     'audit-sajta-chto-proverit',
     'why-ads-no-leads-9-reasons',
     'voronka-prodazh-b2b',
-    'skvoznaya-analitika-chto-eto',
   ],
   'marketingovaya-strategiya': [
     'razrabotka-marketingovoj-strategii',
@@ -44,28 +47,28 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
     'stoimost-marketinga-chto-vhodit',
   ],
   soprovozhdenie: [
+    'crm-dlya-biznesa-svyaz-s-reklamoj',
     'skvoznaya-analitika-chto-eto',
-    'stoimost-marketinga-chto-vhodit',
     'kak-vybrat-marketingovoe-agentstvo',
-    'voronka-prodazh-b2b',
+    'stoimost-marketinga-chto-vhodit',
   ],
   proizvodstvo: [
     'promyshlennyj-marketing-b2b',
     'reklama-dlya-proizvodstva',
+    'otzyvy-na-yandeks-kartah-moderatsiya-otvet',
     'skvoznaya-analitika-chto-eto',
-    'stoimost-yandex-direct-v-mesyac',
   ],
   'mebelnoe-proizvodstvo': [
-    'reklama-dlya-proizvodstva',
-    'prodvizhenie-na-kartah-stoimost',
+    'otzyvy-na-yandeks-kartah-moderatsiya-otvet',
     'yandex-biznes-kartochka-sozdanie',
-    'yandex-biznes-reklama-kak-rabotaet',
+    'prodvizhenie-na-kartah-stoimost',
+    'reklama-dlya-proizvodstva',
   ],
   'it-b2b': [
-    'marketing-b2b-s-chego-nachat',
+    'schetchik-yandex-metrika-ustanovka',
     'reklama-v-telegram-b2b',
-    'alisa-ai-dlya-biznesa-chto-znaet',
     'why-ads-no-leads-9-reasons',
+    'marketing-b2b-s-chego-nachat',
   ],
   'hr-autsorsing': [
     'skolko-stoit-zayavka-b2b-direct-2026',
@@ -75,15 +78,15 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
   ],
   'buhgalterskij-autsorsing': [
     'lidogeneratsiya-dlya-biznesa',
+    'kontekstnaya-reklama-kak-ustroena',
     'nastroika-yandex-direct-pervyj-mesyac',
     'skolko-stoit-zayavka-b2b-direct-2026',
-    'marketing-b2b-s-chego-nachat',
   ],
   'it-integratory': [
+    'crm-dlya-biznesa-svyaz-s-reklamoj',
     'voronka-prodazh-b2b',
-    'razrabotka-marketingovoj-strategii',
     'audit-sajta-chto-proverit',
-    'why-ads-no-leads-9-reasons',
+    'razrabotka-marketingovoj-strategii',
   ],
   'promyshlennaya-avtomatizaciya': [
     'promyshlennyj-marketing-b2b',
@@ -105,19 +108,19 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
  * for future articles added to `blogPosts`.
  */
 export const LANDING_KEYWORDS: Record<string, string[]> = {
-  'yandex-direct': ['Директ', 'Яндекс Директ', 'UTM', 'лидогенерац', 'SQL', 'бюджет', 'реклам'],
-  'kontekstnaya-reklama': ['контекст', 'РСЯ', 'Директ', 'UTM', 'заявк'],
-  'prodvizhenie-na-kartah': ['Карт', '2ГИС', 'Яндекс Бизнес'],
+  'yandex-direct': ['Директ', 'Яндекс Директ', 'контекст', 'UTM', 'лидогенерац', 'SQL', 'бюджет', 'реклам'],
+  'kontekstnaya-reklama': ['контекст', 'РСЯ', 'Директ', 'Метрик', 'UTM', 'заявк'],
+  'prodvizhenie-na-kartah': ['Карт', 'Яндекс Бизнес', 'отзыв', 'рейтинг'],
   'seo-i-geo': ['SEO', 'нейросет', 'GEO', 'Алиса', 'Вебмастер'],
-  'marketingovyj-audit': ['аудит', 'воронк', 'заявок', 'сквозн'],
+  'marketingovyj-audit': ['аудит', 'CRM', 'Метрик', 'счётчик', 'счетчик', 'воронк', 'заявок', 'сквозн'],
   'marketingovaya-strategiya': ['стратег', 'начать', 'стоимост'],
-  soprovozhdenie: ['сквозн', 'аналитик', 'агентств', 'стоимост', 'воронк'],
+  soprovozhdenie: ['сквозн', 'аналитик', 'CRM', 'Метрик', 'агентств', 'стоимост', 'воронк'],
   proizvodstvo: ['производ', 'промышлен', 'завод', 'мебел'],
-  'mebelnoe-proizvodstvo': ['производ', 'мебел', 'Карт', 'Яндекс Бизнес'],
-  'it-b2b': ['IT', 'ИТ', 'SaaS', 'Telegram', 'нейросет', 'B2B'],
+  'mebelnoe-proizvodstvo': ['производ', 'мебел', 'Карт', 'Яндекс Бизнес', 'отзыв'],
+  'it-b2b': ['IT', 'ИТ', 'SaaS', 'Telegram', 'Метрик', 'нейросет', 'B2B'],
   'hr-autsorsing': ['HR', 'кадр', 'SQL', 'лидогенерац', 'Telegram'],
-  'buhgalterskij-autsorsing': ['бухгалт', 'юрист', 'лидогенерац', 'Директ', 'SQL'],
-  'it-integratory': ['интегратор', '1С', 'CRM', 'воронк', 'стратег'],
+  'buhgalterskij-autsorsing': ['бухгалт', 'юрист', 'лидогенерац', 'контекст', 'Директ', 'SQL'],
+  'it-integratory': ['интегратор', '1С', 'CRM', 'amoCRM', 'Битрикс24', 'воронк', 'стратег'],
   'promyshlennaya-avtomatizaciya': ['автоматизац', 'промышлен', 'производ', 'агентств'],
   kiberbezopasnost: ['кибербезопас', 'информацион', 'стратег', 'Директ'],
 }

@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-10">
           {/* Brand */}
           <div>
-            <Link href="/" className="inline-block group" aria-label="Квинт — на главную">
+            <Link href="/" className="inline-block group" aria-label="Квинт, на главную">
               <Logo
                 tone="light"
                 className="h-[18px] md:h-[22px] w-auto transition-opacity duration-200 group-hover:opacity-70"
@@ -38,7 +38,7 @@ export default function Footer() {
                 { href: '/uslugi/marketingovyj-audit', label: 'Маркетинговый аудит' },
                 { href: '/uslugi/marketingovaya-strategiya', label: 'Маркетинговая стратегия' },
                 { href: '/uslugi/yandex-direct', label: 'Яндекс Директ' },
-                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты и 2ГИС' },
+                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты' },
                 { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети' },
                 { href: '/otrasli', label: 'Все отрасли' },
                 { href: '/otrasli/proizvodstvo', label: 'Производство' },
