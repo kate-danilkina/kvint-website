@@ -22,6 +22,12 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
     'reklama-v-yandex-direct-kak-zapustit',
     'nastroika-yandex-direct-pervyj-mesyac',
   ],
+  'prodvizhenie-na-kartah': [
+    'prodvizhenie-na-kartah-stoimost',
+    'yandex-biznes-kartochka-sozdanie',
+    'yandex-biznes-reklama-kak-rabotaet',
+    'otzyvy-na-yandeks-kartah-moderatsiya-otvet',
+  ],
   'razrabotka-sajtov': [
     'razrabotka-sajta-i-lendinga',
     'audit-sajta-chto-proverit',
@@ -172,6 +178,7 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
  */
 export const LANDING_KEYWORDS: Record<string, string[]> = {
   'kontekstnaya-reklama': ['контекст', 'Директ', 'Яндекс Директ', 'Google Ads', 'РСЯ', 'UTM', 'SQL', 'бюджет'],
+  'prodvizhenie-na-kartah': ['Карт', 'Яндекс Карт', 'Яндекс Бизнес', 'отзыв', 'карточк'],
   'seo-i-geo': ['SEO', 'нейросет', 'GEO', 'Алиса', 'Вебмастер'],
   'marketingovyj-audit': ['аудит', 'CRM', 'Метрик', 'счётчик', 'счетчик', 'воронк', 'заявок'],
   'marketingovaya-strategiya': ['стратег', 'начать', 'стоимост'],

@@ -1,5 +1,7 @@
 'use client'
 
+import type { MouseEvent } from 'react'
+import { usePathname } from 'next/navigation'
 import Button, { buttonClass } from '@/components/ui/Button'
 import { openContact, TELEGRAM_URL } from '@/lib/utils'
 
@@ -13,10 +15,26 @@ export function DiagnosticButton({
   /** Pre-filled task text for the lead form */
   prefill?: string
 }) {
+  const pathname = usePathname()
+
+  if (pathname === '/razbor') {
+    return (
+      <Button variant="primary" size="lg" className={className} onClick={() => openContact('strategy', { prefill })}>
+        {label}
+      </Button>
+    )
+  }
+
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    openContact('strategy', { prefill })
+  }
+
   return (
-    <Button variant="primary" size="lg" className={className} onClick={() => openContact('strategy', { prefill })}>
+    <a href="/razbor" onClick={handleClick} className={buttonClass('primary', 'lg', className)}>
       {label}
-    </Button>
+    </a>
   )
 }
 
@@ -33,7 +51,7 @@ export default function CtaBlock({ title = 'Начните с разбора' }
     <section className="rounded-2xl border border-transparent bg-bg-2 p-6 sm:p-10">
       <h2 className="font-bold text-text text-2xl sm:text-3xl tracking-tight mb-3">{title}</h2>
       <p className="text-muted mb-6 max-w-xl">
-        За 60 минут основательница покажет, куда уходит бюджет и сколько стоит одна заявка. В конце честно скажем, берёмся ли за проект
+        За 60 минут основательница покажет, куда уходит бюджет и сколько стоит одна заявка. Стоимость 10 000 ₽ полностью засчитывается в Пилот за 90 000 ₽; если не найдём потерь, вернём оплату
       </p>
       <div className="flex flex-col sm:flex-row gap-3">
         <DiagnosticButton />
@@ -42,9 +60,17 @@ export default function CtaBlock({ title = 'Начните с разбора' }
         </a>
       </div>
       <p className="mt-4 text-sm">
-        <button type="button" onClick={() => openContact('project')} className="text-accent font-medium hover:underline">
+        <a
+          href="/videorazbor"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+            e.preventDefault()
+            openContact('project')
+          }}
+          className="text-accent font-medium hover:underline"
+        >
           Бесплатно: видеоразбор вашей рекламы за 48 часов
-        </button>
+        </a>
       </p>
     </section>
   )

@@ -23,9 +23,9 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-3 text-sm text-white/60 leading-relaxed">
-              Маркетинговое агентство полного цикла:
+              Маркетинговое агентство для B2B:
               <br />
-              B2B, сложные ниши, премиум, медицина и B2C
+              производство, оборудование, стройка, опт, IT и сложные услуги
             </p>
           </div>
 
@@ -34,12 +34,12 @@ export default function Footer() {
             <p className="eyebrow mb-4 !text-white/45">Услуги и отрасли</p>
             <nav aria-label="Услуги и отрасли" className="flex flex-col gap-2.5">
               {[
-                { href: '/uslugi', label: 'Все 20 услуг' },
-                { href: '/uslugi/marketingovaya-strategiya', label: 'Стратегия и исследования' },
+                { href: '/uslugi', label: 'Все услуги (21)' },
+                { href: '/uslugi/soprovozhdenie', label: 'Отдел B2B‑роста' },
                 { href: '/uslugi/kontekstnaya-reklama', label: 'Контекст (Директ и Google)' },
-                { href: '/uslugi/reklama-v-telegram', label: 'Telegram и таргет' },
+                { href: '/uslugi/prodvizhenie-na-kartah', label: 'Яндекс Карты' },
                 { href: '/uslugi/seo-i-geo', label: 'SEO и нейросети (GEO)' },
-                { href: '/uslugi/smm-soprovozhdenie', label: 'SMM, PR и контент' },
+                { href: '/uslugi/marketingovaya-strategiya', label: 'Стратегия и исследования' },
                 { href: '/uslugi/razrabotka-sajtov', label: 'Сайты, лендинги и КП' },
                 { href: '/otrasli', label: 'Отрасли' },
                 { href: '/otrasli/proizvodstvo', label: 'Производство' },

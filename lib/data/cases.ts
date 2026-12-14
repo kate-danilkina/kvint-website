@@ -303,6 +303,7 @@ export const cases: Case[] = [
       'Яндекс Директ, отчёт по всем кампаниям, включая архивные: 1 июня — 27 октября 2026',
     ],
     relatedLinks: [
+      { href: '/uslugi/prodvizhenie-na-kartah', label: 'Продвижение на Яндекс Картах' },
       { href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама (Директ и Google Ads)' },
       { href: '/otrasli/mebelnoe-proizvodstvo', label: 'Мебельное производство' },
       { href: '/otrasli/proizvodstvo', label: 'Производство' },

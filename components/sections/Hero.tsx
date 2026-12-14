@@ -85,8 +85,11 @@ export default function Hero() {
                 Написать в Telegram
               </a>
             </div>
-            <p className="text-xs text-muted mt-3 font-mono">
-              Разбор: 60 минут с основательницей, 10 000 ₽ (вернём полную сумму, если не найдём потерь) · Или{' '}
+            <p className="text-xs text-text/80 mt-4 font-mono leading-relaxed">
+              Разбор 10 000 ₽ (100% зачёт в пилот) · Пилот 90 000 ₽ (запуск ≤ 10 раб. дн.) · Отдел B2B‑роста 195 000 ₽/мес, помесячно
+            </p>
+            <p className="text-xs text-muted mt-1.5 font-mono leading-relaxed">
+              Вернём 10 000 ₽ за разбор, если не найдём конкретных потерь · Или{' '}
               <button
                 type="button"
                 onClick={() => openContact('project')}

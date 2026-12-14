@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Plus } from 'lucide-react'
+import { ArrowRight, Check, Plus } from 'lucide-react'
 import PageShell from '@/components/landing/PageShell'
 import Breadcrumbs from '@/components/landing/Breadcrumbs'
 import CtaBlock from '@/components/landing/CtaBlock'
+import Badge from '@/components/ui/Badge'
 import { SqlVarianceChart } from '@/components/visuals/CaseCharts'
 import { JsonLd, faqLd, SITE_URL, company } from '@/lib/seo'
 
@@ -23,12 +24,23 @@ const rows: PriceRow[] = [
   // Стратегия, аналитика и управление
   {
     group: 'Стратегия, аналитика и управление',
-    name: 'Разбор рекламы и воронки с основательницей',
+    name: 'Разбор рекламы и CRM с основательницей',
     href: '/razbor',
     price: '10 000 ₽',
-    scope: 'Разбираем рекламу, сайт и путь клиента до сделки, считаем цену заявки и составляем пошаговый план. Если по итогам созвона не найдём ни одной конкретной потери бюджета или заявок, вернём полную сумму',
-    timing: 'Созвон 60 минут',
+    scope: 'За 60 минут разбираем рекламу, сайт и путь клиента в CRM, считаем цену заявки и даём план правок. 100% суммы засчитываем в Пилот за 90 000 ₽. Если не найдём ни одной конкретной потери бюджета или заявок, вернём полную сумму',
+    timing: 'Созвон 60 минут · зачёт 100%',
     schemaPrice: 10000,
+  },
+  {
+    group: 'Стратегия, аналитика и управление',
+    name: 'Отдел B2B‑роста (аутсорсинг маркетинга)',
+    href: '/uslugi/soprovozhdenie',
+    price: 'Пилот 90 000 ₽ · от 145 000 ₽/мес',
+    scope: 'Вход через 30‑дневный Пилот за 90 000 ₽ (правка посадочной + Директ/Карты + CRM‑дашборд, запуск за ≤ 10 раб. дней), далее тарифы Старт (145 000 ₽/мес), Флагман «Отдел B2B‑роста» (195 000 ₽/мес) или Масштаб (260 000 ₽/мес)',
+    timing: 'Помесячно, без 3-мес. привязки',
+    schemaPrice: 145000,
+    priceFrom: true,
+    monthly: true,
   },
   {
     group: 'Стратегия, аналитика и управление',
@@ -44,20 +56,20 @@ const rows: PriceRow[] = [
     group: 'Стратегия, аналитика и управление',
     name: 'Маркетинговая стратегия',
     href: '/uslugi/marketingovaya-strategiya',
-    price: 'от 40 000 ₽',
+    price: 'от 70 000 ₽',
     scope: 'Изучаем клиентов, спрос и конкурентов, формулируем сегменты и предложение, выбираем каналы, считаем тестовый бюджет и метрики. Ведёт основательница',
-    timing: 'Срок после разбора',
-    schemaPrice: 40000,
+    timing: 'От 10 рабочих дней',
+    schemaPrice: 70000,
     priceFrom: true,
   },
   {
     group: 'Стратегия, аналитика и управление',
     name: 'Маркетинговые исследования',
     href: '/uslugi/marketingovye-issledovaniya',
-    price: 'от 50 000 ₽',
+    price: 'от 70 000 ₽',
     scope: 'Анализ рынка и спроса, глубинные интервью с клиентами и отказниками, тайный покупатель и конкурентная матрица',
     timing: 'От 10 рабочих дней',
-    schemaPrice: 50000,
+    schemaPrice: 70000,
     priceFrom: true,
   },
   {
@@ -69,14 +81,6 @@ const rows: PriceRow[] = [
     timing: '1–2 дня + подготовка',
     schemaPrice: 70000,
     priceFrom: true,
-  },
-  {
-    group: 'Стратегия, аналитика и управление',
-    name: 'Аутсорсинг маркетинга «Система Роста»',
-    href: '/uslugi/soprovozhdenie',
-    price: 'после разбора',
-    scope: 'Полный цикл одной командой: стратегия, трафик, SEO и GEO, контент, SMM, PR, сайты и сквозная BI‑аналитика. Еженедельный отчёт и живой дашборд',
-    timing: 'Договор от 3 месяцев',
   },
   {
     group: 'Стратегия, аналитика и управление',
@@ -94,10 +98,21 @@ const rows: PriceRow[] = [
     group: 'Performance и платный трафик',
     name: 'Контекстная реклама (Яндекс Директ и Google Ads)',
     href: '/uslugi/kontekstnaya-reklama',
-    price: 'от 50 000 ₽/мес',
-    scope: 'Поиск и РСЯ в Яндекс Директе (РФ), Search и Performance Max в Google Ads (СНГ и зарубежные рынки). Раздельный учёт каналов, отсев спама и еженедельный контроль цены заявки',
+    price: 'от 60 000 ₽/мес',
+    scope: 'Поиск и РСЯ в Яндекс Директе (РФ), Search и Performance Max в Google Ads (СНГ и зарубежные рынки). Раздельный учёт каналов, отсев спама и контроль цены SQL. Доступно также в Пилоте за 90 000 ₽',
     timing: 'Помесячно',
-    schemaPrice: 50000,
+    schemaPrice: 60000,
+    priceFrom: true,
+    monthly: true,
+  },
+  {
+    group: 'Performance и платный трафик',
+    name: 'Продвижение на Яндекс Картах',
+    href: '/uslugi/prodvizhenie-na-kartah',
+    price: 'от 20 000 ₽/мес',
+    scope: 'Для компаний с физическим адресом (производство, шоурум, офис продаж): карточка в Яндекс Бизнесе, связка с сайтом, сбор отзывов и учёт звонков. В связке с Директом входит в Пилот за 90 000 ₽',
+    timing: 'Помесячно',
+    schemaPrice: 20000,
     priceFrom: true,
     monthly: true,
   },
@@ -105,10 +120,10 @@ const rows: PriceRow[] = [
     group: 'Performance и платный трафик',
     name: 'Реклама в Telegram (Telegram Ads и посевы)',
     href: '/uslugi/reklama-v-telegram',
-    price: 'от 45 000 ₽/мес',
+    price: 'от 60 000 ₽/мес',
     scope: 'Официальный кабинет Telegram Ads и посевы в проверенных каналах без накруток, маркировка рекламы (ERID/ОРД), учёт цены подписчика и заявки',
     timing: 'Помесячно',
-    schemaPrice: 45000,
+    schemaPrice: 60000,
     priceFrom: true,
     monthly: true,
   },
@@ -162,10 +177,10 @@ const rows: PriceRow[] = [
     group: 'Поиск, контент, SMM, PR и бренд',
     name: 'SEO и GEO‑продвижение (нейросети)',
     href: '/uslugi/seo-i-geo',
-    price: 'от 60 000 ₽/мес',
-    scope: 'Аудит сайта, структура страниц под услуги и отрасли, тексты, техническая база, внешние упоминания и ежемесячный замер позиций и ответов Алисы AI, ChatGPT и Perplexity',
+    price: 'от 75 000 ₽/мес',
+    scope: 'Аудит сайта, структура страниц под услуги и отрасли, тексты с фактами, разметка Schema.org, внешние упоминания и ежемесячный замер позиций и ответов Алисы AI, ChatGPT и Perplexity (на рынке только GEO стоит 130–400 тыс. ₽/мес)',
     timing: 'Помесячно',
-    schemaPrice: 60000,
+    schemaPrice: 75000,
     priceFrom: true,
     monthly: true,
   },
@@ -196,7 +211,7 @@ const rows: PriceRow[] = [
     href: '/uslugi/pr-soprovozhdenie',
     price: 'от 80 000 ₽/мес',
     scope: 'Пресс-офис, медиакит, публикации и комментарии в деловых и отраслевых СМИ, авторские колонки, подкасты, конференции и репутация',
-    timing: 'От 3 месяцев',
+    timing: 'Помесячно',
     schemaPrice: 80000,
     priceFrom: true,
     monthly: true,
@@ -229,7 +244,7 @@ const rows: PriceRow[] = [
     group: 'Сайты и продающая упаковка',
     name: 'Разработка сайтов и посадочных страниц',
     href: '/uslugi/razrabotka-sajtov',
-    price: 'ленд от 70 000 ₽ · сайт от 130 000 ₽',
+    price: 'ленд от 70 000 ₽ · сайт от 140 000 ₽',
     scope: 'Маркетинговый прототип, тексты, индивидуальный дизайн, адаптивная вёрстка (Tilda / Webflow / Next.js), SEO‑база, цели в Метрике и интеграция с CRM',
     timing: 'От 10–14 дней (лендинг)',
     schemaPrice: 70000,
@@ -254,10 +269,54 @@ const GROUP_ORDER = [
   'Сайты и продающая упаковка',
 ]
 
+const retainers = [
+  {
+    name: 'Старт',
+    price: '145 000 ₽/мес',
+    badge: null as string | null,
+    featured: false,
+    forWho: 'Закрепить один окупаемый канал и прозрачную отчётность',
+    items: [
+      '1 приоритетный канал (Директ / Карты или SEO/GEO)',
+      'Точечные доработки посадочной страницы и BI‑дашборд',
+      'Выделенный PM и еженедельные отчёты по SQL',
+      'Помесячно, уведомление о выходе за 14 дней',
+    ],
+  },
+  {
+    name: 'Отдел B2B‑роста',
+    price: '195 000 ₽/мес',
+    badge: 'Флагман',
+    featured: true,
+    forWho: 'Заменить штатного senior-маркетолога и разрозненных подрядчиков',
+    items: [
+      'Сайт + Яндекс Директ и Яндекс Карты в связке',
+      'SEO и GEO‑продвижение в Алисе AI, ChatGPT и Perplexity',
+      'CRM‑дашборд по заявкам и сделкам в реальном времени',
+      'Выделенный PM + стратегический контроль Екатерины Данилкиной',
+      'Помесячно, уведомление о выходе за 14 дней',
+    ],
+  },
+  {
+    name: 'Масштаб',
+    price: '260 000 ₽/мес',
+    badge: null as string | null,
+    featured: false,
+    forWho: 'Несколько продуктовых направлений и ускоренный рост доли рынка',
+    items: [
+      'Всё из тарифа «Отдел B2B‑роста»',
+      'Усиленное SEO и GEO (больше страниц и внешних площадок)',
+      'Подключение Telegram Ads или PR‑сопровождения',
+      'Расширенная сквозная BI‑аналитика по направлениям',
+      'Помесячно, уведомление о выходе за 14 дней',
+    ],
+  },
+]
+
 const budgetFactors = [
   {
     title: 'Работа команды агентства',
-    text: 'Фиксированная оплата по договору за выбранные услуги из прайса выше. Мы не берём скрытый процент от рекламного бюджета',
+    text: 'Фиксированная оплата по договору за выбранный тариф или отдельную услугу из прайса. Мы не берём скрытый процент от рекламного бюджета',
   },
   {
     title: 'Рекламный бюджет на площадках',
@@ -269,26 +328,30 @@ const budgetFactors = [
   },
   {
     title: 'Цена заявки и порог окупаемости',
-    text: 'Зависит от среднего чека, маржинальности и конверсии отдела продаж. Предельную цену заявки считаем до запуска рекламы',
+    text: 'Зависит от среднего чека, маржинальности и конверсии отдела продаж. Предельную цену заявки считаем на разборе до запуска рекламы',
   },
 ]
 
 const faq = [
   {
-    q: 'Почему у части услуг указана цена «от», а сопровождение считаете после разбора?',
-    a: 'Объём работы зависит от числа направлений, регионов, рекламных кабинетов, языков и состояния сайта. Точную смету называем после разбора, до подписания договора',
+    q: 'Как работает вход: Разбор → Пилот → Отдел B2B‑роста?',
+    a: 'Шаг 0: часовой разбор рекламы и CRM с Екатериной Данилкиной за 10 000 ₽ (100% суммы засчитывается в Пилот; если не найдём ни одной конкретной потери, вернём оплату). Шаг 1: 30‑дневный Пилот «Первые SQL за 30 дней» за 90 000 ₽ фикс с запуском за ≤ 10 рабочих дней по договору. Шаг 2: помесячные ретейнеры Старт (145 000 ₽/мес), Флагман «Отдел B2B‑роста» (195 000 ₽/мес) или Масштаб (260 000 ₽/мес)',
   },
   {
-    q: 'Входит ли рекламный бюджет в стоимость ведения контекстной или таргетированной рекламы?',
-    a: 'Нет. Указанная в прайсе сумма (например, от 50 000 ₽/мес за контекст или от 45 000 ₽/мес за Telegram) — это работа команды по настройке, ведению и аналитике. Рекламный бюджет оплачивается отдельно напрямую на площадки',
+    q: 'Есть ли обязательная привязка на 3 месяца?',
+    a: 'Нет. После 30‑дневного пилота мы работаем помесячно. Для выхода или паузы достаточно уведомить за 14 дней. До оплаты пилота знакомим с выделенным PM и профильным специалистом и даём reference-звонок с 1–2 клиентами',
   },
   {
-    q: 'Как работает оплата разбора за 10 000 ₽ и гарантия возврата?',
-    a: 'Стоимость разбора 10 000 ₽. Если по итогам созвона не найдём ни одной конкретной потери бюджета или заявок, вернём полную сумму',
+    q: 'Входит ли рекламный бюджет в стоимость тарифов и ведения рекламы?',
+    a: 'Нет. Суммы в прайсе (Пилот 90 000 ₽, ретейнеры 145–260 тыс. ₽/мес, ведение контекста или Telegram от 60 000 ₽/мес) покрывают работу команды. Рекламный бюджет вы оплачиваете отдельно напрямую в свои кабинеты на площадках',
   },
   {
-    q: 'Можно ли заказать одну услугу отдельно, например только презентацию, сайт или PR?',
-    a: 'Да. Вы можете взять любую услугу точечно (от КП за 15 000 ₽ до разработки сайта, стратсессии или запуска Telegram), а можете собрать команду под ключ в формате «Система Роста»',
+    q: 'Почему у части точечных услуг указана цена «от»?',
+    a: 'Итоговый объём зависит от числа направлений, регионов, рекламных кабинетов и состояния сайта. Тарифы Пилота (90 000 ₽) и ретейнеров (145 / 195 / 260 тыс. ₽/мес) фиксированы, а смету по точечной услуге называем до подписания договора',
+  },
+  {
+    q: 'Можно ли заказать одну услугу отдельно, без ретейнера?',
+    a: 'Да. Вы можете взять любую из 21 услуги точечно (от КП за 15 000 ₽ и Яндекс Карт от 20 000 ₽/мес до сайта, SEO/GEO или стратегии), либо собрать выделенный отдел маркетинга через Пилот за 90 000 ₽ и тарифы «Отдела B2B‑роста»',
   },
   {
     q: 'Кому принадлежат рекламные кабинеты, аналитика и контакты клиентов?',
@@ -301,7 +364,7 @@ function offerCatalogLd() {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
     name: `Цены на услуги агентства «${company.name}»`,
-    description: 'Открытый прайс маркетингового агентства полного цикла «Квинт»: стратегия, исследования, BI, контекст, Telegram, таргет, SEO/GEO, SMM, PR, сайты и презентации',
+    description: 'Открытый прайс B2B‑агентства «Квинт»: разбор 10 000 ₽ с зачётом в Пилот 90 000 ₽, ретейнеры 145 / 195 / 260 тыс. ₽/мес помесячно и 21 отдельная услуга',
     url: `${SITE_URL}/ceny`,
     itemListElement: rows.map((r, index) => {
       const priceSpec = r.schemaPrice
@@ -340,9 +403,9 @@ function offerCatalogLd() {
 }
 
 export const metadata: Metadata = {
-  title: 'Цены маркетингового агентства полного цикла «Квинт»',
+  title: 'Цены B2B‑агентства: Пилот 90 000 ₽ и тарифы',
   description:
-    'Прайс агентства Квинт: разбор 10 000 ₽, аудит от 5 000 ₽, стратегия от 40 000 ₽, контекст от 50 000 ₽/мес, Telegram и Meta* от 45 000 ₽/мес, SMM от 50 000 ₽, PR от 80 000 ₽, сайты от 70 000 ₽, КП от 15 000 ₽',
+    'Цены Квинта: разбор 10 000 ₽ (зачёт в Пилот), Пилот 90 000 ₽ на 30 дней, тарифы 145/195/260 тыс. ₽/мес помесячно, Директ от 60 000 ₽, SEO/GEO от 75 000 ₽',
 }
 
 export default function PricesPage() {
@@ -357,15 +420,156 @@ export default function PricesPage() {
         </p>
         <h1 className="section-title mb-6">Цены маркетингового агентства «Квинт»</h1>
         <p className="text-text/85 text-lg leading-relaxed max-w-3xl">
-          Работаем с B2B, сложными нишами, премиумом, медициной и B2C. Стартуем с часового разбора рекламы и воронки с основательницей за 10 000 ₽.
-          Точную смету фиксируем после разбора, когда понятны объём, число каналов и состояние аналитики.
-          Рекламные бюджеты оплачиваете отдельно напрямую в кабинеты площадок
+          Работаем со сложными B2B‑нишами: производство, оборудование, стройка, опт, B2B‑услуги и IT.
+          Открытые тарифы на аутсорсинг без 3-месячной привязки и полный прайс на 21 отдельную услугу.
+          Рекламные бюджеты вы оплачиваете отдельно напрямую в свои кабинеты на площадках
         </p>
       </header>
 
-      {/* Pricing tables by category */}
+      {/* Product ladder: Razbor -> Pilot -> B2B Growth Department */}
+      <section className="mb-fluid-xl" aria-labelledby="entry-ladder">
+        <h2 id="entry-ladder" className="section-title !text-step-3 mb-3">
+          Как заходим в проект: Разбор → Пилот → Отдел B2B‑роста
+        </h2>
+        <p className="text-muted max-w-3xl mb-6 leading-relaxed">
+          Не просим предоплату за квартал до первых цифр. Сначала разбираем текущую экономику, затем запускаем 30‑дневный пилот по фиксированной цене и только после этого переходим на помесячный тариф.
+        </p>
+
+        {/* Step 0 + Step 1 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="rounded-2xl bg-bg-2 p-6 sm:p-7 border border-black/[0.08] flex flex-col">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <span className="eyebrow">Шаг 0 · Диагностика</span>
+              <Badge variant="accent">100% зачёт в Пилот</Badge>
+            </div>
+            <h3 className="font-display font-bold uppercase text-text text-xl tracking-tight mb-2">
+              <Link href="/razbor" className="link-underline">Разбор рекламы и CRM</Link>
+            </h3>
+            <p className="font-mono font-bold text-text text-2xl mb-3">10 000 ₽</p>
+            <p className="text-sm text-text/80 leading-relaxed mb-4">
+              60 минут онлайн с основательницей Екатериной Данилкиной. Проверяем кабинеты, сайт и воронку в CRM, считаем предельную цену заявки и отдаём план правок.
+            </p>
+            <ul className="mt-auto flex flex-col gap-2 text-sm text-muted">
+              <li className="flex items-start gap-2">
+                <Check size={15} className="text-up mt-0.5 flex-shrink-0" aria-hidden />
+                <span>100% суммы (10 000 ₽) засчитываем в стоимость Пилота</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check size={15} className="text-up mt-0.5 flex-shrink-0" aria-hidden />
+                <span>Возврат 100%, если не найдём ни одной конкретной потери бюджета или заявок</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-2xl bg-bg-2 p-6 sm:p-7 border border-accent/30 flex flex-col">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <span className="eyebrow !text-accent">Шаг 1 · 30 дней фикс</span>
+              <Badge variant="flagship">Запуск ≤ 10 раб. дней</Badge>
+            </div>
+            <h3 className="font-display font-bold uppercase text-text text-xl tracking-tight mb-2">
+              <Link href="/uslugi/soprovozhdenie" className="link-underline">Пилот «Первые SQL за 30 дней»</Link>
+            </h3>
+            <p className="font-mono font-bold text-text text-2xl mb-3">90 000 ₽ фикс</p>
+            <p className="text-sm text-text/80 leading-relaxed mb-4">
+              Правка посадочной страницы + запуск Яндекс Директа / Яндекс Карт + дашборд CRM. Проверяем экономику на реальных заявках за месяц.
+            </p>
+            <ul className="mt-auto flex flex-col gap-2 text-sm text-muted">
+              <li className="flex items-start gap-2">
+                <Check size={15} className="text-up mt-0.5 flex-shrink-0" aria-hidden />
+                <span>Запуск рекламы и дашборда за ≤ 10 рабочих дней фиксируем в договоре</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check size={15} className="text-up mt-0.5 flex-shrink-0" aria-hidden />
+                <span>Знакомство с выделенным PM и профильным спецом + reference-звонок с 1–2 клиентами до оплаты</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check size={15} className="text-up mt-0.5 flex-shrink-0" aria-hidden />
+                <span>2 недели доработки бесплатно при соблюдении SLA отдела продаж</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Step 2: Retainers */}
+        <p className="eyebrow mb-3">Шаг 2 · Ретейнеры помесячно (уведомление о выходе за 14 дней, без обязаловки на 3 месяца)</p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+          {retainers.map((plan) => (
+            <div
+              key={plan.name}
+              className={`rounded-2xl bg-bg-2 p-6 flex flex-col border ${
+                plan.featured ? 'border-accent ring-1 ring-accent/20' : 'border-black/[0.08]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <h3 className="font-display font-bold uppercase text-text text-lg tracking-tight">{plan.name}</h3>
+                {plan.badge && <Badge variant="flagship">{plan.badge}</Badge>}
+              </div>
+              <p className="font-mono font-bold text-text text-2xl mb-2">{plan.price}</p>
+              <p className="text-sm text-muted mb-5 leading-relaxed">{plan.forWho}</p>
+              <ul className="flex flex-col gap-2.5 text-sm text-text/85 mb-5">
+                {plan.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check size={15} className="text-up mt-0.5 flex-shrink-0" aria-hidden />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/uslugi/soprovozhdenie"
+                className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+              >
+                Подробнее об условиях
+                <ArrowRight size={14} aria-hidden />
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        {/* Compact comparison vs in-house senior marketer */}
+        <div className="rounded-2xl bg-bg-2 p-6 sm:p-7 border border-black/[0.08]">
+          <p className="eyebrow mb-3">Сравнение экономики</p>
+          <h3 className="font-display font-bold uppercase text-text text-lg sm:text-xl tracking-tight mb-4">
+            Штатный senior B2B‑маркетолог vs Флагман «Отдел B2B‑роста»
+          </h3>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-black/10 text-xs font-mono uppercase tracking-wide text-muted">
+                  <th scope="col" className="pb-3 pr-6 font-normal w-[24%]">Критерий</th>
+                  <th scope="col" className="pb-3 pr-6 font-normal w-[38%]">Штатный senior B2B‑маркетолог</th>
+                  <th scope="col" className="pb-3 font-normal w-[38%] text-text">Флагман «Отдел B2B‑роста»</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-black/[0.07] align-top">
+                  <td className="py-3.5 pr-6 font-medium text-text">Расход в месяц</td>
+                  <td className="py-3.5 pr-6 text-muted">200–390 тыс. ₽/мес (оклад + налоги + отдельные подрядчики на сайт, Директ и SEO)</td>
+                  <td className="py-3.5 font-mono font-medium text-text">195 000 ₽/мес (вся команда в одной цене)</td>
+                </tr>
+                <tr className="border-b border-black/[0.07] align-top">
+                  <td className="py-3.5 pr-6 font-medium text-text">Срок запуска</td>
+                  <td className="py-3.5 pr-6 text-muted">1–3 месяца на поиск, онбординг и подбор подрядчиков</td>
+                  <td className="py-3.5 text-text/90">Запуск в Пилоте за ≤ 10 рабочих дней по договору</td>
+                </tr>
+                <tr className="align-top">
+                  <td className="py-3.5 pr-6 font-medium text-text">Риск ошибки</td>
+                  <td className="py-3.5 pr-6 text-muted">Потеря 3–6 месяцев оклада и бюджета при промахе с наймом</td>
+                  <td className="py-3.5 text-text/90">Проверка на Пилоте за 90 000 ₽, далее помесячно с выходом за 14 дней</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing tables by category (all 21 services + razbor) */}
       <section className="mb-fluid-xl flex flex-col gap-10" aria-labelledby="price-table">
-        <h2 id="price-table" className="section-title !text-step-3">Прайс по направлениям</h2>
+        <div>
+          <h2 id="price-table" className="section-title !text-step-3 mb-2">Полный прайс по всем 21 услуге</h2>
+          <p className="text-muted max-w-2xl">
+            Любое направление можно заказать точечно без перехода на ретейнер.
+          </p>
+        </div>
 
         {GROUP_ORDER.map((groupName) => {
           const groupRows = rows.filter((r) => r.group === groupName)
@@ -384,8 +588,8 @@ export default function PricesPage() {
                   <thead>
                     <tr className="border-b border-black/10 text-xs font-mono uppercase tracking-wide text-muted">
                       <th scope="col" className="pb-3 pr-6 font-normal w-[26%]">Услуга</th>
-                      <th scope="col" className="pb-3 pr-6 font-normal w-[19%]">Стоимость</th>
-                      <th scope="col" className="pb-3 pr-6 font-normal w-[39%]">Что входит</th>
+                      <th scope="col" className="pb-3 pr-6 font-normal w-[21%]">Стоимость</th>
+                      <th scope="col" className="pb-3 pr-6 font-normal w-[37%]">Что входит</th>
                       <th scope="col" className="pb-3 font-normal w-[16%]">Срок и формат</th>
                     </tr>
                   </thead>
@@ -474,14 +678,15 @@ export default function PricesPage() {
       </section>
 
       <div className="mb-fluid-l">
-        <CtaBlock title="Посчитаем бюджет под вашу задачу на разборе" />
+        <CtaBlock title="Посчитаем экономику и план Пилота на разборе" />
       </div>
 
       <nav aria-label="Связанные разделы">
         <h2 className="eyebrow mb-3">Смотрите также</h2>
         <ul className="flex flex-wrap gap-2">
           {[
-            { href: '/uslugi', label: 'Все 20 услуг' },
+            { href: '/uslugi', label: 'Все услуги (21)' },
+            { href: '/uslugi/soprovozhdenie', label: 'Отдел B2B‑роста' },
             { href: '/otrasli', label: 'Отрасли' },
             { href: '/cases', label: 'Кейсы с цифрами' },
             { href: '/blog', label: 'Блог' },
