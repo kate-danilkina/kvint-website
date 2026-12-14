@@ -218,7 +218,7 @@ body {
 }
 
 .marquee-track {
-  animation: marquee-scroll 25s linear infinite;
+  animation: marquee-scroll 38s linear infinite;
   will-change: transform;
 }
 
