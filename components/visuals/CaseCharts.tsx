@@ -209,171 +209,6 @@ export function SqlVarianceChart({ caseHref, caseLabel }: ChartProps = {}) {
   )
 }
 
-const YUCHAT_MONTHS = [
-  { label: 'Июль (31 дн.)', perDay: 153, total: '4 749' },
-  { label: 'Август (31 дн.)', perDay: 17, total: '538' },
-  { label: 'Сентябрь (30 дн.)', perDay: 141, total: '4 222' },
-  { label: 'Октябрь (1–27)', perDay: 749, total: '20 227' },
-]
-
-export function TrafficGrowthChart({ caseHref, caseLabel }: ChartProps = {}) {
-  const maxDay = 800
-  const chartTop = 26
-  const chartBottom = 172
-  const chartHeight = chartBottom - chartTop
-
-  return (
-    <ChartCard
-      eyebrow="IT / SaaS · yuchat.ai · июль – 27 октября 2026"
-      title="Среднедневные визиты (×4,9) и разрыв конверсии по устройствам"
-      source="Источник: Яндекс Метрика, счётчик yuchat.ai (июль – 27 октября 2026). Октябрь посчитан за 27 дней (20 227 визитов, 749 в день). Конверсия в отправку формы за октябрь: 1,18% на компьютерах против 0,15% на смартфонах"
-      caseHref={caseHref}
-      caseLabel={caseLabel}
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 items-stretch">
-        <div>
-          <p className="font-mono text-xs text-muted mb-2">Визиты на сайт в день</p>
-          <svg
-            viewBox="0 0 400 218"
-            className="w-full h-auto"
-            role="img"
-            aria-label="График среднедневных визитов на yuchat.ai: июль 153, август 17, сентябрь 141, октябрь 749 визитов в день, рост в 4,9 раза"
-          >
-            {[0, 200, 400, 600, 800].map((tick) => {
-              const y = chartBottom - (tick / maxDay) * chartHeight
-              return (
-                <g key={tick}>
-                  <line x1={38} x2={392} y1={y} y2={y} stroke="rgba(17,17,20,0.08)" strokeWidth="1" />
-                  <text
-                    x={32}
-                    y={y + 4}
-                    textAnchor="end"
-                    fill="#5C5C66"
-                    fontSize="10"
-                    fontFamily="ui-monospace, SFMono-Regular, monospace"
-                  >
-                    {tick}
-                  </text>
-                </g>
-              )
-            })}
-
-            {YUCHAT_MONTHS.map((m, i) => {
-              const x = 56 + i * 86
-              const barW = 52
-              const h = Math.max((m.perDay / maxDay) * chartHeight, 4)
-              const y = chartBottom - h
-              const isPeak = i === 3
-              return (
-                <g key={m.label}>
-                  <rect
-                    x={x}
-                    y={y}
-                    width={barW}
-                    height={h}
-                    rx={6}
-                    fill={isPeak ? '#1561E0' : 'rgba(17,17,20,0.22)'}
-                  />
-                  <text
-                    x={x + barW / 2}
-                    y={y - 7}
-                    textAnchor="middle"
-                    fill={isPeak ? '#1561E0' : '#111114'}
-                    fontSize="12"
-                    fontWeight="700"
-                    fontFamily="ui-monospace, SFMono-Regular, monospace"
-                  >
-                    {m.perDay}
-                  </text>
-                  <text
-                    x={x + barW / 2}
-                    y={chartBottom + 16}
-                    textAnchor="middle"
-                    fill="#111114"
-                    fontSize="10"
-                    fontFamily="ui-monospace, SFMono-Regular, monospace"
-                  >
-                    {m.label.split(' ')[0]}
-                  </text>
-                  <text
-                    x={x + barW / 2}
-                    y={chartBottom + 31}
-                    textAnchor="middle"
-                    fill="#5C5C66"
-                    fontSize="9.5"
-                    fontFamily="ui-monospace, SFMono-Regular, monospace"
-                  >
-                    {m.total}
-                  </text>
-                </g>
-              )
-            })}
-          </svg>
-        </div>
-
-        <div className="rounded-xl bg-[#ECEBE6]/60 p-4 sm:p-5 flex flex-col justify-between">
-          <div>
-            <p className="font-mono text-xs text-muted mb-1">Конверсия визита в форму (октябрь)</p>
-            <p className="text-sm text-text/80 mb-4">Со смартфонов форму отправляют в 8 раз реже</p>
-          </div>
-          <svg
-            viewBox="0 0 280 128"
-            className="w-full h-auto"
-            role="img"
-            aria-label="Сравнение конверсии формы yuchat.ai по устройствам в октябре: компьютеры 1,18%, смартфоны 0,15%, разница в 8 раз"
-          >
-            {/* Desktop */}
-            <text x={0} y={16} fill="#111114" fontSize="12" fontWeight="600">
-              Компьютеры
-            </text>
-            <text
-              x={280}
-              y={16}
-              textAnchor="end"
-              fill="#1561E0"
-              fontSize="13"
-              fontWeight="700"
-              fontFamily="ui-monospace, SFMono-Regular, monospace"
-            >
-              1,18%
-            </text>
-            <rect x={0} y={24} width={280} height={18} rx={6} fill="rgba(17,17,20,0.08)" />
-            <rect x={0} y={24} width={280} height={18} rx={6} fill="#1561E0" />
-
-            {/* Mobile */}
-            <text x={0} y={76} fill="#111114" fontSize="12" fontWeight="600">
-              Смартфоны
-            </text>
-            <text
-              x={280}
-              y={76}
-              textAnchor="end"
-              fill="#DC2626"
-              fontSize="13"
-              fontWeight="700"
-              fontFamily="ui-monospace, SFMono-Regular, monospace"
-            >
-              0,15%
-            </text>
-            <rect x={0} y={84} width={280} height={18} rx={6} fill="rgba(17,17,20,0.08)" />
-            <rect x={0} y={84} width={Math.round((0.15 / 1.18) * 280)} height={18} rx={6} fill="#DC2626" />
-
-            <text
-              x={0}
-              y={122}
-              fill="#5C5C66"
-              fontSize="10.5"
-              fontFamily="ui-monospace, SFMono-Regular, monospace"
-            >
-              Разрыв ×7,9 · точка проверки мобильных форм
-            </text>
-          </svg>
-        </div>
-      </div>
-    </ChartCard>
-  )
-}
-
 const MAPS_PERIODS = [
   { label: 'Август', sub: '31 дн.', callsDay: 0, callsTotal: '0', viewsDay: 1.5, viewsTotal: '45' },
   { label: 'Сентябрь', sub: '30 дн.', callsDay: 0.6, callsTotal: '19', viewsDay: 20, viewsTotal: '601' },
@@ -798,8 +633,6 @@ export function CaseChartBySlug({ slug }: { slug: string }) {
   switch (slug) {
     case 'kadry-online-seo':
       return <SqlVarianceChart />
-    case 'yuchat-traffic':
-      return <TrafficGrowthChart />
     case 'antalex-yandex-maps':
       return <MapsCallsChart />
     case 'audioshkola-dj-gruva':
@@ -815,9 +648,6 @@ export function LandingChartBySlug({ slug }: { slug: string }) {
   switch (slug) {
     case 'yandex-direct':
       return <SqlVarianceChart caseHref="/cases/kadry-online-seo" caseLabel="Кейс «Кадры Онлайн»" />
-    case 'it-b2b':
-    case 'marketingovyj-audit':
-      return <TrafficGrowthChart caseHref="/cases/yuchat-traffic" caseLabel="Кейс yuchat.ai" />
     case 'prodvizhenie-na-kartah':
     case 'proizvodstvo':
       return <MapsCallsChart caseHref="/cases/antalex-yandex-maps" caseLabel="Открыть кейс" />

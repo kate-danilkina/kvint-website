@@ -4,7 +4,7 @@ const CANONICAL_HOST = 'kvint.agency'
 const WWW_HOST = `www.${CANONICAL_HOST}`
 
 // Pages removed for good. 410 tells search engines to drop them faster than a redirect
-const GONE = new Set(['/cases/premium-grey-zone'])
+const GONE = new Set(['/cases/premium-grey-zone', '/cases/yuchat-traffic'])
 
 export function middleware(req: NextRequest) {
   const rawHost = req.headers.get('x-forwarded-host') || req.headers.get('host') || ''

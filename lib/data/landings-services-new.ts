@@ -143,7 +143,7 @@ export const newServiceLandings: Landing[] = [
         'У компании вообще нет бюджета на дальнейшее внедрение выводов',
       ],
     },
-    caseSlugs: ['ai-saas-startup', 'yuchat-traffic'],
+    caseSlugs: ['ai-saas-startup'],
     faq: [
       {
         q: 'Сколько стоит маркетинговое исследование?',
@@ -406,7 +406,7 @@ export const newServiceLandings: Landing[] = [
         'Менеджеры не ведут сделки в CRM и не планируют начинать',
       ],
     },
-    caseSlugs: ['kadry-online-seo', 'yuchat-traffic'],
+    caseSlugs: ['kadry-online-seo'],
     faq: [
       {
         q: 'Сколько стоит внедрение сквозной аналитики и BI?',
@@ -649,7 +649,7 @@ export const newServiceLandings: Landing[] = [
         'Нет бюджета на регулярное тестирование связок и креативов',
       ],
     },
-    caseSlugs: ['audioshkola-dj-gruva', 'yuchat-traffic'],
+    caseSlugs: ['audioshkola-dj-gruva'],
     faq: [
       {
         q: 'Вы работаете с myTarget или с новой VK Рекламой?',
@@ -773,7 +773,7 @@ export const newServiceLandings: Landing[] = [
         'Нет понимания, как обрабатывать и принимать оплаты от иностранных клиентов',
       ],
     },
-    caseSlugs: ['ai-saas-startup', 'yuchat-traffic'],
+    caseSlugs: ['ai-saas-startup'],
     faq: [
       {
         q: 'Законно ли заказывать настройку таргета в Meta*?',
@@ -893,7 +893,7 @@ export const newServiceLandings: Landing[] = [
         'Нет базовой аналитики на сайте и не выстроена обработка обращений',
       ],
     },
-    caseSlugs: ['yuchat-traffic', 'ai-saas-startup'],
+    caseSlugs: ['ai-saas-startup'],
     faq: [
       {
         q: 'С каким бюджетом имеет смысл запускать медийную рекламу и Brandformance?',
@@ -1012,7 +1012,7 @@ export const newServiceLandings: Landing[] = [
         'Ждёте сотен заявок через 2 дня после оплаты: на прогрев доменов и сбор чистой базы нужно время',
       ],
     },
-    caseSlugs: ['ai-saas-startup', 'yuchat-traffic'],
+    caseSlugs: ['ai-saas-startup'],
     faq: [
       {
         q: 'Не попадёт ли наш основной рабочий домен в спам?',
@@ -1880,7 +1880,7 @@ export const newServiceLandings: Landing[] = [
         'Нужен шаблон из интернета за 2 часа без проработки аргументов и цифр',
       ],
     },
-    caseSlugs: ['ai-saas-startup', 'yuchat-traffic'],
+    caseSlugs: ['ai-saas-startup'],
     faq: [
       {
         q: 'От чего зависит цена презентации или КП?',

@@ -14,7 +14,6 @@ const clients: Client[] = [
   { name: 'Альфа-Банк', logo: '/logos/clients/alfa.svg', width: 729, height: 146, sizeClass: 'h-8' },
   { name: 'Аудиошкола DJ Грува', logo: '/logos/clients/audioschool.svg', width: 304, height: 80, sizeClass: 'h-9' },
   { name: 'Кадры Онлайн', logo: '/logos/clients/kadry-online.png', width: 1005, height: 407, sizeClass: 'h-10' },
-  { name: 'yuchat.ai', logo: '/logos/clients/yuchat.svg', width: 264, height: 104, sizeClass: 'h-9' },
   { name: 'Стильное небо', logo: '/logos/clients/stylesky.svg', width: 113, height: 38, sizeClass: 'h-9' },
   { name: 'Сантехника Онлайн', logo: '/logos/clients/santehnika-online.png', width: 187, height: 104, sizeClass: 'h-11' },
   { name: 'Буше', logo: '/logos/clients/bushe.svg', width: 246, height: 101, sizeClass: 'h-8' },
