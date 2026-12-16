@@ -15,7 +15,8 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(target, 301)
   }
 
-  if (GONE.has(req.nextUrl.pathname)) {
+  const normalizedPath = req.nextUrl.pathname.replace(/\/+$/, '').toLowerCase()
+  if (GONE.has(normalizedPath)) {
     return new NextResponse('Страница удалена', {
       status: 410,
       headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
