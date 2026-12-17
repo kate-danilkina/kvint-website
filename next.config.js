@@ -21,6 +21,11 @@ const nextConfig = {
         destination: '/uslugi/kontekstnaya-reklama',
         statusCode: 301,
       },
+      {
+        source: '/uslugi/mezhdunarodnyj-trafik-i-meta',
+        destination: '/uslugi/mezhdunarodnyj-trafik-i-google-ads',
+        statusCode: 301,
+      },
     ]
   },
   async headers() {

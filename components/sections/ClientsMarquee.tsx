@@ -47,7 +47,11 @@ function MarqueeItems({ hidden = false }: { hidden?: boolean }) {
 export default function ClientsMarquee() {
   return (
     <div className="pt-5 pb-5 overflow-hidden" role="region" aria-labelledby="clients-label">
-      <h2 id="clients-label" className="sr-only">С кем работали</h2>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-3">
+        <h2 id="clients-label" className="font-mono text-xs uppercase tracking-wider text-muted">
+          Опыт команды и клиентов агентства
+        </h2>
+      </div>
       {/* Track doubled for a seamless loop; the copy is hidden from screen readers */}
       <div className="marquee-track flex w-max">
         <MarqueeItems />

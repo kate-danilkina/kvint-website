@@ -16,7 +16,7 @@ const guide = [
   { situation: 'Нужны заявки из поиска Яндекса или Google Ads', href: '/uslugi/kontekstnaya-reklama', label: 'Контекстная реклама' },
   { situation: 'Есть производство, шоурум или офис продаж, нужны звонки с Карт', href: '/uslugi/prodvizhenie-na-kartah', label: 'Продвижение на Яндекс Картах' },
   { situation: 'Ваша аудитория читает Telegram и нужна управляемая реклама там', href: '/uslugi/reklama-v-telegram', label: 'Реклама в Telegram' },
-  { situation: 'Выходите на рынки СНГ, ОАЭ, Европы или США', href: '/uslugi/mezhdunarodnyj-trafik-i-meta', label: 'Международный трафик и Meta*' },
+  { situation: 'Выходите на рынки СНГ, ОАЭ, Европы или США', href: '/uslugi/mezhdunarodnyj-trafik-i-google-ads', label: 'Международный трафик и Google Ads' },
   { situation: 'Нужны заявки без оплаты за клик и видимость в ответах Алисы AI и ChatGPT', href: '/uslugi/seo-i-geo', label: 'SEO и GEO‑продвижение' },
   { situation: 'Нужны публикации в СМИ, сильные соцсети и узнаваемый бренд', href: '/uslugi/pr-soprovozhdenie', label: 'PR и SMM‑сопровождение' },
   { situation: 'Сайт не продаёт, а КП и презентации не закрывают сделки', href: '/uslugi/razrabotka-sajtov', label: 'Сайты, лендинги и КП' },
@@ -40,7 +40,6 @@ export default function ServicesHub() {
       groups={groups}
       guide={guide}
       outro="Не уверены, с какого направления начать? Приходите на часовой разбор рекламы и CRM с основательницей за 10 000 ₽ (100% суммы засчитываем в Пилот): покажем, где теряются деньги и какие каналы окупятся первыми"
-      footnote="*Meta Platforms Inc. (Facebook и Instagram) признана экстремистской организацией и запрещена на территории РФ. Настройка рекламы в Meta Ads* оказывается только для продвижения на зарубежные рынки и страны СНГ."
     />
   )
 }

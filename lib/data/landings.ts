@@ -972,7 +972,7 @@ const serviceOrder = [
   'prodvizhenie-na-kartah',
   'reklama-v-telegram',
   'targetirovannaya-reklama-vk',
-  'mezhdunarodnyj-trafik-i-meta',
+  'mezhdunarodnyj-trafik-i-google-ads',
   'brandformance-i-medijnaya-reklama',
   'holodnaya-lidogeneraciya',
   'seo-i-geo',

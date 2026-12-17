@@ -70,10 +70,6 @@ export default function Services() {
           </ul>
         </div>
 
-        <p className="mt-4 text-xs font-mono text-muted">
-          *Meta Platforms Inc. (Facebook, Instagram) признана экстремистской организацией и запрещена в РФ. Реклама в Meta Ads* запускается только для зарубежных рынков и СНГ.
-        </p>
-
         <div className="mt-6 flex flex-wrap gap-6 text-sm">
           <Link href="/uslugi" className="link-underline text-text font-medium">Все направления по категориям (21 услуга)</Link>
           <Link href="/ceny" className="link-underline text-text font-medium">Прайс и тарифы</Link>

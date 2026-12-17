@@ -73,7 +73,7 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
     'lidogeneratsiya-dlya-biznesa',
     'why-ads-no-leads-9-reasons',
   ],
-  'mezhdunarodnyj-trafik-i-meta': [
+  'mezhdunarodnyj-trafik-i-google-ads': [
     'razrabotka-prezentacii-i-kp',
     'kontekstnaya-reklama-kak-ustroena',
     'lidogeneratsiya-dlya-biznesa',
@@ -187,7 +187,7 @@ export const LANDING_KEYWORDS: Record<string, string[]> = {
   'skvoznaya-analitika-i-bi': ['сквозн', 'аналитик', 'BI', 'CRM', 'Метрик', 'UTM'],
   'reklama-v-telegram': ['Telegram', 'Телеграм', 'посев'],
   'targetirovannaya-reklama-vk': ['VK', 'ВКонтакте', 'таргет'],
-  'mezhdunarodnyj-trafik-i-meta': ['зарубеж', 'СНГ', 'Meta', 'Google Ads'],
+  'mezhdunarodnyj-trafik-i-google-ads': ['зарубеж', 'СНГ', 'Google Ads', 'международ'],
   'brandformance-i-medijnaya-reklama': ['медийн', 'Brandformance', 'охват'],
   'holodnaya-lidogeneraciya': ['лидогенерац', 'аутрич', 'парсинг', 'воронк'],
   'kontent-strategiya': ['контент', 'стать', 'блог', 'кейс'],

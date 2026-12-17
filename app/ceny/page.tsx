@@ -140,10 +140,10 @@ const rows: PriceRow[] = [
   },
   {
     group: 'Performance и платный трафик',
-    name: 'Таргет в Meta* и международный трафик (СНГ и мир)',
-    href: '/uslugi/mezhdunarodnyj-trafik-i-meta',
+    name: 'Международный трафик и Google Ads (СНГ, ОАЭ, ЕС, США)',
+    href: '/uslugi/mezhdunarodnyj-trafik-i-google-ads',
     price: 'от 45 000 ₽/мес',
-    scope: 'Запуск Meta Ads* (Instagram*, Facebook*) и международного трафика строго для зарубежных рынков и СНГ с локализацией офферов и серверной аналитикой',
+    scope: 'Запуск Google Ads (Поиск, PMax, YouTube) и международного трафика для рынков СНГ, ОАЭ, ЕС и США с локализацией офферов и аналитикой GA4/CRM',
     timing: 'Помесячно',
     schemaPrice: 45000,
     priceFrom: true,
@@ -612,10 +612,6 @@ export default function PricesPage() {
             </div>
           )
         })}
-
-        <p className="text-xs font-mono text-muted leading-relaxed max-w-3xl">
-          *Meta Platforms Inc. (Facebook и Instagram) признана экстремистской организацией и запрещена на территории РФ. Настройка рекламы в Meta Ads* оказывается исключительно для зарубежных рынков и стран СНГ.
-        </p>
       </section>
 
       {/* Budget structure + link to informational blog post */}

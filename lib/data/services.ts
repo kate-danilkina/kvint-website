@@ -14,7 +14,7 @@ export const priorityServices = [
 export const additionalServices = [
   { id: 'strategic-sessions', href: '/uslugi/strategicheskie-sessii', label: 'Стратегические сессии', when: 'Руководители по-разному видят цели и приоритеты развития' },
   { id: 'vk', href: '/uslugi/targetirovannaya-reklama-vk', label: 'Таргет (VK Реклама, myTarget)', when: 'Нужен дополнительный поток заявок из соцсетей и сервисов VK' },
-  { id: 'intl', href: '/uslugi/mezhdunarodnyj-trafik-i-meta', label: 'Таргет в Meta* и международный трафик', when: 'Выходите на рынки СНГ, ОАЭ, Европы или США' },
+  { id: 'intl', href: '/uslugi/mezhdunarodnyj-trafik-i-google-ads', label: 'Международный трафик и Google Ads', when: 'Выходите на рынки СНГ, ОАЭ, Европы или США' },
   { id: 'brandformance', href: '/uslugi/brandformance-i-medijnaya-reklama', label: 'Brandformance и медийная реклама', when: 'Продукт новый или горячий спрос в поиске уже выбран' },
   { id: 'outreach', href: '/uslugi/holodnaya-lidogeneraciya', label: 'Холодная лидогенерация (парсинг и аутрич)', when: 'Нужно точечно выйти на ЛПР конкретных B2B‑компаний' },
   { id: 'content', href: '/uslugi/kontent-strategiya', label: 'Контент-стратегия и контент-маркетинг', when: 'Нужны сильные статьи, кейсы и блог, которые приводят и греют клиентов' },
