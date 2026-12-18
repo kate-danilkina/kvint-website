@@ -629,6 +629,102 @@ export function TeplyHlebEcosystemChart() {
   )
 }
 
+/**
+ * Specialty coffee shop (Saint Petersburg): check distribution by day & payback math from 362 ₽ avg check.
+ * Strictly factual audit entry numbers + pre-launch payback calculation.
+ */
+export function CoffeeSpbEconomicsChart() {
+  const bars = [
+    { label: 'Будни (пик)', value: 100, text: 'до 100', tone: '#111114' },
+    { label: 'Среднее / кв.', value: 60, text: '~60', tone: '#64748B' },
+    { label: 'Суббота', value: 50, text: '~50', tone: '#94A3B8' },
+    { label: 'Воскресенье', value: 28, text: 'провал', tone: '#DC2626' },
+    { label: 'Цель смены', value: 115, text: '100–120', tone: '#1561E0' },
+  ]
+
+  const payback = [
+    {
+      code: 'Яндекс Бизнес',
+      metric: '1–2 гостя/день',
+      text: 'Подписка 8–12 тыс. ₽/мес при чеке 362 ₽ отбивается за счёт трафика с Карт (рейтинг 5,0, 161 отзыв)',
+    },
+    {
+      code: 'Постоянный гость',
+      metric: '3 200–4 300 ₽/мес',
+      text: 'Житель района или студент заходит 2–3 раза в неделю: маркетинг считается через LTV, а не разовую чашку',
+    },
+    {
+      code: 'Окупаемость SMM',
+      metric: '15–20 постоянных',
+      text: 'Плюс 15–25 чеков в пустые воскресенья выводят регулярное ведение в плюс на горизонте 2–3 месяцев',
+    },
+  ]
+
+  return (
+    <ChartCard
+      eyebrow="Аудит и стратсессия · Чек 362 ₽ · Рейтинг 5,0 (161 отзыв)"
+      title="Загрузка кофейни по дням недели и расчёт окупаемости"
+      source="Фактические данные входа и расчётная модель до запуска рекламы (декабрь 2026). Прогнозные цели отделены от факта диагностики"
+    >
+      <div className="space-y-5">
+        <div className="overflow-x-auto -mx-2 px-2">
+          <svg
+            viewBox="0 0 680 185"
+            className="w-full min-w-[520px] h-auto"
+            role="img"
+            aria-label="Сравнение числа чеков в день: будни до 100, среднее по кварталу около 60, суббота около 50, провал по воскресеньям и цель загрузки смены 100–120 чеков"
+          >
+            {bars.map((b, i) => {
+              const x = 16 + i * 132
+              const maxH = 112
+              const h = Math.round((b.value / 120) * maxH)
+              const y = 142 - h
+              return (
+                <g key={b.label}>
+                  <rect x={x} y={30} width={104} height={maxH} rx={10} fill="#ECEBE6" fillOpacity={0.55} />
+                  <rect x={x} y={y} width={104} height={h} rx={10} fill={b.tone} />
+                  <text
+                    x={x + 52}
+                    y={y - 8}
+                    textAnchor="middle"
+                    fill={b.tone}
+                    fontSize="12"
+                    fontWeight="700"
+                    fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  >
+                    {b.text}
+                  </text>
+                  <text
+                    x={x + 52}
+                    y={166}
+                    textAnchor="middle"
+                    fill="#111114"
+                    fontSize="11.5"
+                    fontWeight="600"
+                    fontFamily="system-ui, -apple-system, sans-serif"
+                  >
+                    {b.label}
+                  </text>
+                </g>
+              )
+            })}
+          </svg>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {payback.map((p) => (
+            <div key={p.code} className="rounded-xl bg-[#ECEBE6]/65 p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">{p.code}</p>
+              <p className="font-display font-bold text-text text-base mt-1">{p.metric}</p>
+              <p className="text-xs text-text/75 leading-relaxed mt-1.5">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </ChartCard>
+  )
+}
+
 export function CaseChartBySlug({ slug }: { slug: string }) {
   switch (slug) {
     case 'kadry-online-seo':
@@ -639,6 +735,8 @@ export function CaseChartBySlug({ slug }: { slug: string }) {
       return <ConversionSpamChart />
     case 'teply-hleb':
       return <TeplyHlebEcosystemChart />
+    case 'specialty-coffee-spb':
+      return <CoffeeSpbEconomicsChart />
     default:
       return null
   }
