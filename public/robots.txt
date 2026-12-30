@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
@@ -10,8 +11,12 @@ User-agent: Perplexity-User
 User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
+User-agent: Codex-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot
 Allow: /
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://kvint.agency/sitemap.xml
 

@@ -111,11 +111,13 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
     'voronka-prodazh-b2b',
   ],
   'marketingovaya-strategiya': [
+    'prodvizhenie-b2b-slozhnyj-produkt',
     'razrabotka-marketingovoj-strategii',
     'marketing-b2b-s-chego-nachat',
     'stoimost-marketinga-chto-vhodit',
   ],
   soprovozhdenie: [
+    'prodvizhenie-b2b-slozhnyj-produkt',
     'crm-dlya-biznesa-svyaz-s-reklamoj',
     'skvoznaya-analitika-chto-eto',
     'kak-vybrat-marketingovoe-agentstvo',
@@ -134,6 +136,7 @@ export const LANDING_PRIORITY_SLUGS: Record<string, string[]> = {
     'reklama-dlya-proizvodstva',
   ],
   'it-b2b': [
+    'prodvizhenie-b2b-slozhnyj-produkt',
     'schetchik-yandex-metrika-ustanovka',
     'reklama-v-telegram-b2b',
     'why-ads-no-leads-9-reasons',

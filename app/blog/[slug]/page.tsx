@@ -115,14 +115,23 @@ export default function BlogPostPage({ params }: Props) {
             <h1 className="section-title mb-4">{post.title}</h1>
             <p className="text-muted text-lg mb-6">{post.excerpt}</p>
 
-            <div className="flex items-center gap-4 text-sm text-muted font-mono pb-6 border-b border-black/5">
-              <span>{post.author}</span>
+            <div className="flex flex-wrap items-center gap-4 text-sm text-muted font-mono pb-6 border-b border-black/5">
+              {post.author === founder.name ? (
+                <Link href={founder.slug} className="hover:text-accent transition-colors">
+                  {post.author}
+                </Link>
+              ) : (
+                <span>{post.author}</span>
+              )}
               <span>·</span>
-              <span>{formatDate(post.date)}</span>
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
               {post.updated && post.updated !== post.date && (
                 <>
                   <span>·</span>
-                  <span>{'Обновлено '}{formatDate(post.updated)}</span>
+                  <span>
+                    {'Обновлено '}
+                    <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                  </span>
                 </>
               )}
               <span>·</span>
@@ -170,16 +179,29 @@ export default function BlogPostPage({ params }: Props) {
                 <span className="font-bold text-accent">ЕД</span>
               </div>
               <div>
-                <p className="font-semibold text-text">{post.author}</p>
+                {post.author === founder.name ? (
+                  <Link href={founder.slug} className="font-semibold text-text hover:text-accent transition-colors">
+                    {post.author}
+                  </Link>
+                ) : (
+                  <p className="font-semibold text-text">{post.author}</p>
+                )}
                 <p className="text-sm text-muted">Основательница агентства «Квинт»</p>
-                <a
-                  href={company.founderTelegram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-accent hover:underline"
-                >
-                  Telegram-канал Екатерины
-                </a>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                  {post.author === founder.name && (
+                    <Link href={founder.slug} className="text-accent hover:underline">
+                      Об авторе
+                    </Link>
+                  )}
+                  <a
+                    href={company.founderTelegram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent hover:underline"
+                  >
+                    Telegram-канал Екатерины
+                  </a>
+                </div>
               </div>
             </div>
           </AnimatedSection>
