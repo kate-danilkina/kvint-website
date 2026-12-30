@@ -6,11 +6,30 @@ import CtaBlock from '@/components/landing/CtaBlock'
 import { company, founder, JsonLd, profilePageLd } from '@/lib/seo'
 
 const DESCRIPTION =
-  'Екатерина Данилкина, основательница агентства «Квинт». 9 лет в маркетинге. Руководила командой из 26 человек в Oxytropin, спикер ФТМИ ИТМО, выпускница СПбГУ'
+  'Екатерина Данилкина, основательница B2B‑агентства «Квинт» (Санкт-Петербург). 9 лет в маркетинге, 54 проекта, эксперт и лектор ФТМИ ИТМО, выпускница СПбГУ'
 
 export const metadata: Metadata = {
-  title: 'Екатерина Данилкина, основательница агентства',
+  title: 'Екатерина Данилкина, основательница агентства «Квинт»',
   description: DESCRIPTION,
+  openGraph: {
+    type: 'profile',
+    url: 'https://kvint.agency/ekaterina-danilkina',
+    title: 'Екатерина Данилкина, основательница агентства «Квинт»',
+    description:
+      '9 лет в маркетинге, 54 проекта с августа 2024 года. Системный B2B‑маркетинг, сквозная аналитика и запуск бизнесов под ключ. Санкт-Петербург, СПбГУ, эксперт и лектор ИТМО.',
+    images: [
+      {
+        url: 'https://kvint.agency/team/founder.jpg',
+        alt: 'Екатерина Данилкина, основательница агентства «Квинт»',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Екатерина Данилкина, основательница агентства «Квинт»',
+    description: DESCRIPTION,
+    images: ['https://kvint.agency/team/founder.jpg'],
+  },
 }
 
 const facts = [
@@ -55,9 +74,10 @@ export default function FounderPage() {
           <p className="eyebrow mb-3">{founder.role}</p>
           <h1 className="section-title mb-6">{founder.name}</h1>
           <p className="text-text/85 text-lg leading-relaxed mb-6">
-            Екатерина Данилкина основала маркетинговое агентство «Квинт», в маркетинге 9 лет.
-            Разбирает бизнес целиком: продукт, сервис, команду, продажи и деньги. Сильнее всего в стратегии,
-            перезапуске бизнеса и выводе новых продуктов на рынок
+            Екатерина Данилкина основала маркетинговое агентство «Квинт» (Санкт-Петербург, работаем онлайн по всей России),
+            в маркетинге 9 лет. Разбирает бизнес целиком: продукт, сервис, команду, продажи и деньги.
+            Специализируется на системном B2B‑маркетинге, сквозной аналитике и запуске бизнесов под ключ
+            (в том числе в партнёрском направлении «Валор»)
           </p>
         </div>
       </div>
@@ -105,9 +125,38 @@ export default function FounderPage() {
 
       <section className="mb-fluid-l max-w-3xl">
         <h2 className="font-bold text-text text-2xl tracking-tight mb-4">Где читать</h2>
-        <a href={company.founderTelegram} target="_blank" rel="noopener noreferrer" className="text-text link-underline">
-          Telegram-канал @danilkina_does
-        </a>
+        <ul className="flex flex-col gap-3 text-text/90">
+          <li>
+            <a href={company.founderTelegram} target="_blank" rel="noopener noreferrer" className="text-text link-underline">
+              Telegram-канал @danilkina_does
+            </a>
+          </li>
+          <li>
+            <a href={company.founderTenChat} target="_blank" rel="noopener noreferrer" className="text-text link-underline">
+              TenChat (Екатерина Данилкина)
+            </a>
+          </li>
+          <li>
+            <a href={company.founderVcBlog} target="_blank" rel="noopener noreferrer" className="text-text link-underline">
+              Блог на VC.ru
+            </a>
+          </li>
+          <li>
+            <a href={company.founderDzen} target="_blank" rel="noopener noreferrer" className="text-text link-underline">
+              Канал в Дзене
+            </a>
+          </li>
+          <li>
+            <a href={company.founderYouTube} target="_blank" rel="noopener noreferrer" className="text-text link-underline">
+              YouTube @danilkina_does
+            </a>
+          </li>
+          <li>
+            <a href={company.founderVk} target="_blank" rel="noopener noreferrer" className="text-text link-underline">
+              Сообщество ВКонтакте
+            </a>
+          </li>
+        </ul>
       </section>
 
       <CtaBlock title="Запишитесь на разбор с Екатериной" />

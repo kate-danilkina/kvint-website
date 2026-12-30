@@ -25,6 +25,9 @@ export const company = {
   founderTelegram: 'https://t.me/danilkina_does',
   founderVcBlog: 'https://vc.ru/id4196808',
   founderTenChat: 'https://tenchat.ru/kate_danilkina',
+  founderDzen: 'https://dzen.ru/danilkina',
+  founderYouTube: 'https://www.youtube.com/@danilkina_does',
+  founderVk: 'https://vk.ru/danilkina_does',
   projects: 54,
 }
 
@@ -144,13 +147,46 @@ export function founderLd() {
     '@type': 'Person',
     '@id': `${SITE_URL}/#founder`,
     name: founder.name,
-    jobTitle: 'Основательница маркетингового агентства',
+    alternateName: ['Катя Данилкина', 'Ekaterina Danilkina'],
+    jobTitle: 'Основательница маркетингового агентства «Квинт»',
+    description:
+      'Специалист по системному B2B-маркетингу, сквозной аналитике и запуску бизнесов под ключ. Основательница маркетингового агентства «Квинт» (Санкт-Петербург), выпускница СПбГУ, приглашённый эксперт и лектор ФТМИ Университета ИТМО.',
+    disambiguatingDescription:
+      'Екатерина Денисовна Данилкина, предприниматель и маркетолог из Санкт-Петербурга, основательница B2B-агентства «Квинт» (kvint.agency, ранее DANILKINA Agency). Не связана с однофамилицами и полными тёзками в медицине, лингвистике и других отраслях.',
     url: `${SITE_URL}${founder.slug}`,
     image: `${SITE_URL}/team/founder.jpg`,
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Санкт-Петербург, Россия',
+    },
     worksFor: { '@id': `${SITE_URL}/#organization` },
-    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Санкт-Петербургский государственный университет' },
-    knowsAbout: ['B2B-маркетинг', 'маркетинговая стратегия', 'сквозная аналитика', 'окупаемость рекламы'],
-    sameAs: [company.founderTelegram, company.founderVcBlog, company.founderTenChat],
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Санкт-Петербургский государственный университет',
+      sameAs: 'https://spbu.ru',
+    },
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Университет ИТМО (ФТМИ)',
+      sameAs: 'https://itmo.ru',
+    },
+    knowsAbout: [
+      'системный B2B-маркетинг',
+      'маркетинговая стратегия',
+      'сквозная аналитика и окупаемость рекламы',
+      'запуск бизнесов под ключ',
+      'промышленный маркетинг',
+      'маркетинг для IT и SaaS',
+      'GEO и видимость в нейросетях',
+    ],
+    sameAs: [
+      company.founderTelegram,
+      company.founderTenChat,
+      company.founderVcBlog,
+      company.founderDzen,
+      company.founderYouTube,
+      company.founderVk,
+    ],
   }
 }
 
